@@ -22,7 +22,10 @@ def build(output):
             item=zipfile.ZipInfo(rel.as_posix(),date_time=(2026,1,1,0,0,0))
             item.compress_type=zipfile.ZIP_DEFLATED
             item.external_attr=0o100644<<16
-            z.writestr(item,p.read_bytes())
+            data=p.read_bytes()
+            if p.suffix in ('.md','.py','.json','.yaml','.yml'):
+                data=data.replace(b'\r\n',b'\n')
+            z.writestr(item,data)
     checksum=hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix('.zip.sha256').write_text(checksum+'  '+archive.name+'\n',encoding='ascii')
     print(json.dumps({'archive':str(archive.resolve()),'sha256':checksum}))
