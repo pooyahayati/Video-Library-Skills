@@ -1,0 +1,6 @@
+interface:
+  display_name: "Video Library Skills"
+  short_description: "Choose video skills, runtimes and version checks"
+  default_prompt: "Use $video-library-skills to select a workflow for my video, check required skills and runtimes, and continue from the next ready stage."
+policy:
+  allow_implicit_invocation: true

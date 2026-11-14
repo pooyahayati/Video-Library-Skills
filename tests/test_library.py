@@ -11,7 +11,7 @@ import unittest
 from urllib.error import URLError
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / 'skills/video-skill-library'
+SKILL = ROOT / 'skills/video-library-skills'
 spec = importlib.util.spec_from_file_location('library', SKILL / 'scripts/library.py')
 lib = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lib)

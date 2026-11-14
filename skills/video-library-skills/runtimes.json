@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "library": {
+      "commands": [
+        "python"
+      ],
+      "required": [
+        "Python >=3.10"
+      ],
+      "optional": [
+        "Git for source history"
+      ],
+      "source": "https://www.python.org/downloads/",
+      "note_fa": "The library uses only the Python standard library."
+    },
+    "text": {
+      "commands": [],
+      "required": [
+        "Compatible agent"
+      ],
+      "optional": [],
+      "source": null,
+      "note_fa": "Text planning does not require a rendering engine."
+    },
+    "image": {
+      "commands": [],
+      "required": [
+        "Image generation/editing tool"
+      ],
+      "optional": [
+        "Provider account when using a remote API"
+      ],
+      "source": "https://github.com/openai/skills",
+      "note_fa": "A guide does not establish access to an image-generation tool."
+    },
+    "ffmpeg": {
+      "commands": [
+        "python",
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "required": [
+        "FFmpeg >=6.1 for the cataloged ffmpeg-skill",
+        "Python >=3.10"
+      ],
+      "optional": [
+        "libass and shaping-capable fonts for Persian subtitles",
+        "GPU encoder if supported by the installed build"
+      ],
+      "source": "https://ffmpeg.org/download.html",
+      "note_fa": "Check the installed build, codecs and filters. A Python wrapper does not replace the native executable."
+    },
+    "hyperframes": {
+      "commands": [
+        "node",
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "required": [
+        "Exact HyperFrames CLI from the installed skill or plugin manifest",
+        "Node.js version compatible with that CLI",
+        "Renderer/browser required by that release"
+      ],
+      "optional": [
+        "Local model downloads",
+        "Provider credentials for selected media",
+        "Fonts and codec-specific tools"
+      ],
+      "source": "https://github.com/heygen-com/hyperframes",
+      "note_fa": "Keep plugin, CLI and skill generations compatible. Do not combine an older guide with a newer entrypoint."
+    },
+    "captions": {
+      "commands": [
+        "node",
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "required": [
+        "HyperFrames caption runtime from the selected installed guide",
+        "Bash for the observed local workflow",
+        "Project-local Sharp, Puppeteer/Chromium and GSAP",
+        "Transcription/alignment models",
+        "Persian font"
+      ],
+      "optional": [
+        "Subject matting model for behind-subject text"
+      ],
+      "source": "https://github.com/heygen-com/hyperframes",
+      "note_fa": "Read versions from the selected installation and project lock. Initial model downloads may require internet access."
+    },
+    "remotion": {
+      "commands": [
+        "node"
+      ],
+      "required": [
+        "Compatible Node.js",
+        "Matching exact Remotion packages and React peer versions",
+        "Browser/render dependencies"
+      ],
+      "optional": [
+        "FFmpeg/ffprobe for inspection"
+      ],
+      "source": "https://www.remotion.dev/docs",
+      "note_fa": "Review engine and rendering-service licensing separately from the guide license. A web application is not a general prerequisite."
+    },
+    "manim": {
+      "commands": [
+        "python",
+        "ffmpeg"
+      ],
+      "required": [
+        "Manim Community in an isolated environment",
+        "Renderer/system libraries required by that version"
+      ],
+      "optional": [
+        "LaTeX for Tex/MathTex",
+        "Persian shaping-capable font"
+      ],
+      "source": "https://docs.manim.community/en/stable/installation.html",
+      "note_fa": "Test Persian text and formulas in a short scene. Installation depends on the operating system."
+    },
+    "shotcut": {
+      "commands": [
+        "python",
+        "ffmpeg",
+        "ffprobe",
+        "uv",
+        "git"
+      ],
+      "required": [
+        "Shotcut",
+        "Compatible MLT runtime"
+      ],
+      "optional": [
+        "melt for headless rendering"
+      ],
+      "source": "https://shotcut.org/download/",
+      "note_fa": "Close the project in the editor before external modifications, then recheck media paths."
+    },
+    "nle": {
+      "commands": [
+        "python",
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "required": [
+        "Target editor with EDL/FCPXML import",
+        "Transcription dependencies selected by the skill"
+      ],
+      "optional": [
+        "Local speech model or authorized cloud transcription"
+      ],
+      "source": "https://github.com/Imathe78/video-edl-ai-plugin",
+      "note_fa": "Acceptance requires actual timeline import in the target editor. A cut list is not a final video."
+    },
+    "fal": {
+      "commands": [],
+      "required": [
+        "genmedia CLI or supported fal connector",
+        "Internet",
+        "Provider account and credit"
+      ],
+      "optional": [
+        "FAL_KEY through provider-supported secret configuration"
+      ],
+      "source": "https://github.com/fal-ai-community/skills",
+      "note_fa": "Inspect model inputs, current pricing and the cost ceiling before submission. Keep credentials out of catalogs and locks."
+    },
+    "elevenlabs": {
+      "commands": [],
+      "required": [
+        "Internet",
+        "ElevenLabs account and ELEVENLABS_API_KEY",
+        "Runtime required by the selected skill"
+      ],
+      "optional": [],
+      "source": "https://github.com/elevenlabs/skills",
+      "note_fa": "Verify model access and Persian quality with the actual account and an authorized sample."
+    },
+    "openai-audio": {
+      "commands": [
+        "python"
+      ],
+      "required": [
+        "Internet",
+        "OPENAI_API_KEY",
+        "Pinned Python packages required by the chosen skill"
+      ],
+      "optional": [],
+      "source": "https://github.com/openai/skills",
+      "note_fa": "Credentials and usage costs apply to the service route. Transcription differs from display-ready captions."
+    },
+    "heygen": {
+      "commands": [],
+      "required": [
+        "HeyGen account",
+        "Internet",
+        "Supported CLI or connector",
+        "Credit for the chosen operation"
+      ],
+      "optional": [],
+      "source": "https://github.com/heygen-com/skills",
+      "note_fa": "Record the avatar ID, processing state and actual output file."
+    },
+    "web-app": {
+      "commands": [
+        "node",
+        "git"
+      ],
+      "required": [
+        "Only if building a web application: Next.js, React, React DOM and compatible Node.js",
+        "Project package manager and exact lockfile"
+      ],
+      "optional": [
+        "Rendering worker if justified by workload"
+      ],
+      "source": "https://nextjs.org/docs/app/getting-started/installation",
+      "note_fa": "Only for a web application. Do not impose this stack on clip creation, media processing or library use."
+    }
+  },
+  "content_language": "en"
+}

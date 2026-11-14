@@ -1,18 +1,29 @@
-# بررسی نسخهٔ اولیه
+# Validation Evidence and Limits
 
-بررسی محلی در تاریخ ۲۰۲۶/۱۱/۱۴ روی ویندوز و نسخهٔ `Python 3.13` انجام شد.
+## Version 0.2.0
 
-- اعتبارسنجی ساختار مهارت با ابزار رسمی ساخت مهارت: موفق.
-- اعتبارسنجی ۵۰ مدخل و پیوندهای داخلی راهنما: موفق.
-- آزمون رفتار ابزار کتابخانه: ۱۷ آزمون موفق؛ شامل حفظ فهرست هنگام رد پذیرش، تغییر فایل اصلی و منابع همراه، تغییر وابستگی همراه، مسیر نامعتبر، نصب تکراری، خطای شبکه و اجرای ابزار از پوشهٔ دیگر.
-- بازبینی مستقل: انتخاب مسیر محلی، حفظ پروژهٔ موجود، پذیرش نمونهٔ بی‌خطر، و بازآزمایی اصلاحات اصلی انجام شد.
-- قفل منابع یک مهارت نصب‌شده و بررسی مجدد همان قفل: موفق.
-- درخواست واقعی بررسی نسخهٔ منبع عمومی: موفق؛ فقط مشاهدهٔ نسخه انجام شد.
-- بستهٔ نصب در پوشه‌ای جدا استخراج شد و اعتبارسنجی و انتخاب مسیر اجرا شدند.
-- بررسی اطلاعات محرمانه با نسخهٔ بومی `Trivy`: روی بستهٔ استخراج‌شده انجام شد؛ یافتهٔ مسدودکننده نداشت. گزارش کامل بررسی در فضای محلی نگهداری می‌شود.
+Local checks on 2026-11-14 used Windows and Python 3.13. The renamed English distribution passed:
 
-آزمون‌های خودکار برای ویندوز، لینوکس و مک در تنظیمات مخزن تعریف شده‌اند؛ نتیجهٔ هر اجرا باید از صفحهٔ همان اجرای `GitHub Actions` خوانده شود. تعریف آزمون چندسکویی به‌تنهایی شاهد موفقیت آن نیست.
+- Official skill-structure validation and validation of all 50 catalog entries.
+- The existing 17 behavioral tests, including rejection without catalog mutation, changed candidate/guide/source resources, embedded dependencies, invalid paths, duplicate installations, network failure and invocation from another directory.
+- Comparison against 0.1.0: child identities, source commits and hashes, local observations, profiles, routing sequences and execution-status flags are unchanged. The library CLI code differs only in its user-agent name.
+- English-language inspection of documentation and display descriptions; Persian routing aliases remain intentionally available.
+- README table coverage: exactly one linked entry for each of the 50 children. Internal documentation links resolve.
+- Guide and README regeneration produced identical bytes on a second pass.
+- The requested author footer is at the end of `SKILL.md`; root and packaged MIT licenses are identical.
+- The 63-file installable ZIP matches the prepared skill tree and its checksum. A separate extraction passed catalog validation and offline local-edit routing.
+- Native Trivy 0.76.2 secret scanning of the exact extracted package passed with no findings. No third-party runtime libraries are bundled in this standard-library/text distribution.
 
-تولید رسانه با همهٔ مهارت‌های فرزند، سرویس‌های پولی، کیفیت فارسی مدل‌های صوتی و نصب کامل همهٔ موتورهای ویدیو در این کار آزمایش نشده‌اند. متغیر `runtime_verified` در فهرست اولیه برای تمام مدخل‌ها نادرست است.
+The test suite is configured for Linux, macOS and Windows with Python 3.10 and 3.13. Read [GitHub Actions](https://github.com/pooyahayati/Video-Library-Skills/actions) for the result tied to a specific commit or release tag; configuration alone does not establish a passing run.
 
-فهرست اولیه شامل ۳۴ راهنمای عمومی با منبع دقیق و ۱۶ مرجع محلی با مسیر عمومی نامشخص است. نشانهٔ مجوز، سلامت نصب، سازگاری نسل ابزار و اجرای رسانه هرکدام بررسی مستقل می‌خواهند.
+Release delivery additionally checks the built ZIP, an independently extracted package, the native Trivy release scan and the installed resource tree. Exact artifact checksums are distributed beside each ZIP in [Releases](https://github.com/pooyahayati/Video-Library-Skills/releases). Detailed local execution and scan reports are retained outside product source.
+
+## Initial 0.1.0 evidence
+
+The initial release also received independent behavioral review of local routing, preservation of an existing project and harmless fixture admission. Resource locking and verification were exercised against an installed skill, and a real read-only public upstream revision request completed. An extracted installable package passed validation and routing checks. Native Trivy secret scanning reported no blocking findings for that prepared release.
+
+## Limits
+
+This work does not test media generation through every child skill, paid services, Persian voice-model quality or installation of every video engine. All 50 entries retain `runtime_verified: false`.
+
+The starting catalog contains 34 public entrypoints pinned to exact sources and 16 observed local references with unresolved public paths. Source license signals, installation completeness, engine-generation compatibility and actual media execution each require their own evidence. The English translation preserves the original source-review dates and does not claim a new upstream review.
