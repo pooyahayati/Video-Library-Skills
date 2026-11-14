@@ -1,5 +1,20 @@
 # Validation Evidence and Limits
 
+## Version 0.3.0
+
+The practical evaluation on 2026-11-14 used Windows, Python 3.13.14 and native FFmpeg/ffprobe 9.0.1. Completed checks:
+
+- All 31 behavioral tests passed. New regressions cover missing, old, unrecognized, failing and timed-out tools; incomplete inventory; malformed catalog/profile/lock/review data; pending candidate exclusion; scoped audits; and failure exit codes. The original admission and protected-state checks remain.
+- A valid skill can be locked when an optional default root does not exist. Explicitly supplied unavailable roots still block locking without writing a lock file.
+- Official skill-structure validation and all 50 catalog entries passed.
+- Independent forward testing completed three simulated conversations and 18 isolated diagnostic cases, including real CLI calls and explicitly injected tool failures. No blocking defect was demonstrated in that scope; absent real inputs remained visible limitations.
+- README links cover all 50 child guides, internal documentation links resolve, versions and licenses agree, the requested author footer is exact, and guide/README regeneration preserves identical bytes.
+- The pinned FFmpeg child created a six-second synthetic clip, accurately cut it to three seconds and produced a 360x640, 30 fps, 90-frame output. All six applicable child output checks passed, and three sampled frames were viewed.
+- Deliberate aspect mismatch, corrupt media and an attempted source overwrite were rejected with specific errors. The original file's hash remained unchanged; the dry-run did not create output.
+- The complete staged FFmpeg skill was resource-locked, and `verify-lock` reported a matching tree. This verifies resource identity independently of the media result.
+
+See [Practical runtime evaluation](skills/video-library-skills/references/runtime-validation.md) for exact operations, revision binding, conversational evaluation and untested scope. The new discovery guidance requires material questions, a grounded proposed structure and a short route report; it preserves planning-only, existing-engine and local-only constraints.
+
 ## Version 0.2.0
 
 Local checks on 2026-11-14 used Windows and Python 3.13. The renamed English distribution passed:
@@ -24,6 +39,6 @@ The initial release also received independent behavioral review of local routing
 
 ## Limits
 
-This work does not test media generation through every child skill, paid services, Persian voice-model quality or installation of every video engine. All 50 entries retain `runtime_verified: false`.
+This work does not test media generation through every child skill, paid services, Persian voice-model quality or installation of every video engine. Only `ffmpeg-skill` has revision-bound runtime evidence for the operations documented above; the other 49 entries retain `runtime_verified: false`. The FFmpeg check does not verify Persian subtitles, audio quality or the child's other operations.
 
 The starting catalog contains 34 public entrypoints pinned to exact sources and 16 observed local references with unresolved public paths. Source license signals, installation completeness, engine-generation compatibility and actual media execution each require their own evidence. The English translation preserves the original source-review dates and does not claim a new upstream review.

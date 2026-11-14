@@ -64,6 +64,8 @@ No third-party Python packages are required. Commands produce structured output;
 - `local-reference`: a local installation was observed, but its current public source path is unresolved.
 - `candidate`: review is incomplete.
 - `blocked`: the entry should not be recommended for execution until the cause is resolved.
-- `runtime_verified`: true only with recorded execution evidence. It is false for all initial entries.
+- `runtime_verified`: true only within recorded execution evidence. The FFmpeg entry has a limited Windows local-edit test; the other 49 entries remain unverified.
 
 Read [Versioning](versioning.md) before installing or upgrading a selected child. Do not interpret an unknown version or network failure as proof of freshness.
+
+For a new video, the agent follows [Needs discovery](discovery.md): clarify the goal, ask only missing material questions, propose a structure, and report the route briefly. For tool or output failures, use [Diagnostics](diagnostics.md). The [runtime evaluation](runtime-validation.md) describes the operations actually tested.

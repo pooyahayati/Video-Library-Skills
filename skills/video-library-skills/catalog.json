@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "reviewed_at": "2026-11-14",
   "entries": [
     {
@@ -1704,7 +1704,7 @@
         "skill_sha256": "c6e16ca69e2b74b0d1f2aa3b83aeb3608011c157b9a87b4d8afe64c5ca2a77da"
       },
       "observed_local": [],
-      "runtime_verified": false,
+      "runtime_verified": true,
       "profiles": [
         "ffmpeg"
       ],
@@ -1732,7 +1732,30 @@
       "cost_fa": "No mandatory cloud service.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The canonical skill is at the repository root. The plugin subfolder references root-level scripts; installing only that subfolder is incomplete. Install the complete package or repository root with an explicit destination name."
+      "integration_note_fa": "The canonical skill is at the repository root. The plugin subfolder references root-level scripts; installing only that subfolder is incomplete. Install the complete package or repository root with an explicit destination name.",
+      "runtime_evidence": {
+        "checked_at": "2026-11-14",
+        "source_commit": "c74097e06565644f0cbfdc9482d3630df96bb28f",
+        "environment": {
+          "os": "Windows",
+          "python": "3.13.14",
+          "ffmpeg": "9.0.1"
+        },
+        "scope": [
+          "Synthetic silent video creation and probing",
+          "Dry-run followed by accurate 1s-to-4s cut from a 6s clip",
+          "360x640 padded output at 30 fps, 3s, 90 frames",
+          "Wrong aspect ratio, corrupt input and source overwrite rejected",
+          "Source hash preserved; three output frames visually inspected"
+        ],
+        "not_tested": [
+          "Speech quality",
+          "Persian captions",
+          "Other FFmpeg child operations",
+          "Other operating systems"
+        ],
+        "report": "references/runtime-validation.md"
+      }
     },
     {
       "id": "shotcut-mlt",

@@ -17,7 +17,7 @@ FFmpeg is a standalone executable. A similarly named Python wrapper does not sup
 
 ## Check actual tool versions
 
-`doctor` reports executable presence and version output. Then compare the installed build, operating system and capabilities with the selected child's own requirements.
+`doctor` checks executable presence, version-command success and declared minimum versions. Missing, failing, too-old or unrecognized constrained versions produce actionable issues and exit 2. Its successful result is limited to those checks: `ready_to_render` remains false. Then inspect the actual engine packages, installed build, operating system, models, fonts and provider access. See [Diagnostics](diagnostics.md).
 
 ```powershell
 python scripts/library.py doctor --profile library

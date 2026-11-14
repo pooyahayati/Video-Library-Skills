@@ -14,19 +14,21 @@ Maintain a portable mother skill that selects existing video skills from brief t
 - Validate paths and source identities, bind admission to exact candidate/guide/source bytes, and preserve a backup before a catalog write. Use one catalog writer at a time.
 - Engine-native lockfiles remain responsible for engine dependencies. No blanket engine, Next.js or provider installation is implied.
 
-## Current change: 0.2.0
+## Current change: 0.3.0
 
-The requested display name is **Video Library Skills**; its valid skill identifier is `video-library-skills`. Publish English instructions, descriptions and guides, add the requested author/MIT footer, and include all child entries and usage prompts directly in README. Upgrade the installed mother skill with recovery available.
+Deeply evaluate the skill in the execution environment, correct reproduced diagnostic failures, and make user needs discovery the first stage. Identify the goal and requirements, ask useful questions only when needed, propose the video structure, and give the user a very brief headed-bullet production route. Keep all product instructions in English and preserve the requested display name and author/MIT footer.
 
 Acceptance and execution plan:
 
-1. Rename the skill directory, metadata, invocation examples, packaging and CI paths consistently. Preserve existing child identities and source evidence.
-2. Translate all published documentation and display strings. Regenerate all 50 guides and the README table from the catalog. Retain schema-1 field names for compatibility and Persian keywords for routing.
-3. Include the MIT license in source and the installable package, with separate third-party license boundaries.
-4. Check the existing behavior suite, skill structure, links, regenerated output and clean extracted package. Scan the final source and extracted delivery tree with native Trivy before publication.
-5. Publish the new version, verify CI and release assets, and migrate the local installation after checking for local changes. Retain the previous complete package outside discovery roots.
+1. Reproduce missing-runtime, malformed-data, pending-candidate and incomplete-inventory failures before correcting them. Keep useful evidence and actionable error states.
+2. Add needs discovery, proposed structure, concise route reporting and diagnostic/recovery instructions. Exercise realistic ambiguous, planning-only and engine-constrained requests with independent forward testing.
+3. Run a bounded local media workflow using a complete, pinned child package staged outside discovery roots. Test a successful output and intentional media/input failures; preserve source files and record exact scope.
+4. Run relevant regressions, validate metadata and links, regenerate guides and check an extracted installable package. Scan final source and extracted delivery with native Trivy.
+5. Publish the new version, verify CI/assets and update the installed mother skill with a checked backup outside discovery roots.
 
-The change does not add dependencies, providers, candidate-execution behavior or new trust boundaries. Impact follows the explicit source graph: catalog/runtime text -> guide generator -> guides and README; skill identity -> packaging, CI and installation. The library CLI's required fields and behavior remain compatible. Existing tests cover the affected routing, admission and locking invariants; no duplicate wording tests are needed.
+The change adds no dependency or provider and does not execute candidate content. It uses existing child media tooling instead of duplicating a renderer or media validator. The mother CLI still runs only fixed diagnostic commands with argument arrays and timeouts. Explicit failure exit codes and stricter malformed-data rejection are intentional behavior changes, documented in diagnostics and the changelog. Catalog schema 1 and existing resource locks remain supported.
+
+Regression coverage follows reproduced defects; previous admission-preservation checks remain. The seed test's old assertion that all children are unverified is reconciled with the actual FFmpeg execution: require exactly that entry to have revision-bound scope and explicit untested limitations. This is a data-evidence update, not a reduction in runtime verification requirements. No paid service or persistent child installation is authorized by this evaluation.
 
 ## Engineering evidence
 

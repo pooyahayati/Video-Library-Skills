@@ -12,7 +12,10 @@
         "Git for source history"
       ],
       "source": "https://www.python.org/downloads/",
-      "note_fa": "The library uses only the Python standard library."
+      "note_fa": "The library uses only the Python standard library.",
+      "minimum_versions": {
+        "python": "3.10"
+      }
     },
     "text": {
       "commands": [],
@@ -49,7 +52,12 @@
         "GPU encoder if supported by the installed build"
       ],
       "source": "https://ffmpeg.org/download.html",
-      "note_fa": "Check the installed build, codecs and filters. A Python wrapper does not replace the native executable."
+      "note_fa": "Check the installed build, codecs and filters. A Python wrapper does not replace the native executable.",
+      "minimum_versions": {
+        "python": "3.10",
+        "ffmpeg": "6.1",
+        "ffprobe": "6.1"
+      }
     },
     "hyperframes": {
       "commands": [

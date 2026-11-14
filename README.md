@@ -2,7 +2,7 @@
 
 An AI video skill library that selects and coordinates existing skills from script and storyboard through media generation, editing, captions and final delivery. It recommends the skills and prerequisites appropriate to the request, tracks exact versions, and reviews new submissions before adding them.
 
-**Version:** 0.2.0 · **Skill ID:** `video-library-skills` · **License:** MIT
+**Version:** 0.3.0 · **Skill ID:** `video-library-skills` · **License:** MIT
 
 The library includes **50 child-skill guides**, **13 suggested workflows** and **15 conditional runtime profiles**. Each guide covers users and AI agents: purpose, inputs, outputs, requirements, example prompts, workflow, handoffs, quality checks, troubleshooting and source evidence. The child skills themselves are installed separately when needed.
 
@@ -20,6 +20,8 @@ Keep the companion `scripts`, `references`, `agents`, JSON files and license tog
 
 ## Usage prompt
 
+The skill starts by identifying the viewer, goal, message, available inputs and requested deliverable. It reuses known facts, asks only useful missing questions, proposes the video structure, checks requirements, and reports the route in a few short headed bullets. It does not require users to choose a technical stack or fill out a long form. See [Needs discovery](skills/video-library-skills/references/discovery.md).
+
 Copy this prompt and replace the bracketed project details:
 
 ```text
@@ -31,8 +33,11 @@ Target output: [duration, aspect ratio, resolution, language, and file format]
 Existing project or preferred engine: [if any]
 Constraints: [budget, local-only processing, deadline, or other requirements]
 
-Choose the smallest suitable workflow from the library. Explain the selected
-skills, why they fit, and the input/output handoffs. Check actual installations,
+First clarify my goal and needs. Ask only missing questions that change the
+result, and propose a video structure grounded in my inputs. Give a very short
+headed-bullet report: goal/output, proposed structure, inputs/gaps, selected
+route, requirements/blockers, and next step. Label assumptions and tentative
+timing. Choose the smallest suitable workflow. Check actual installations,
 version conflicts and required runtimes. Recommend installation only for missing
 skills or dependencies needed by this task. Preserve my chosen engine and files.
 Continue from the next ready stage within my instructions and report the actual
@@ -166,6 +171,9 @@ The CLI's routing is advisory substring matching. The agent must interpret inten
 
 - [Skill instructions](skills/video-library-skills/SKILL.md)
 - [Getting started](skills/video-library-skills/references/getting-started.md)
+- [Needs discovery, questions and concise route reports](skills/video-library-skills/references/discovery.md)
+- [Runtime diagnostics and recovery](skills/video-library-skills/references/diagnostics.md)
+- [Practical runtime evaluation](skills/video-library-skills/references/runtime-validation.md)
 - [Workflow routing and handoffs](skills/video-library-skills/references/routing.md)
 - [Child-skill catalog](skills/video-library-skills/references/catalog.md)
 - [Requirements and prerequisites](skills/video-library-skills/references/dependencies.md)
@@ -176,9 +184,11 @@ The CLI's routing is advisory substring matching. The agent must interpret inten
 
 ## Evidence boundaries
 
-The initial review on 2026-11-14 recorded **34 exact public entrypoints** and **16 local references with unresolved public paths**. The English-language update preserves those source observations; it does not claim a new upstream review. All 50 entries currently have `runtime_verified: false`.
+The initial review on 2026-11-14 recorded **34 exact public entrypoints** and **16 local references with unresolved public paths**. Version 0.3.0 additionally exercised the pinned FFmpeg child's local editing route on Windows: a 6-second synthetic clip became a 3-second vertical output, and wrong-aspect, corrupt-input and source-overwrite cases were rejected. The FFmpeg entry's `runtime_verified: true` is limited to that recorded scope; the other 49 entries remain false. See the [runtime evaluation](skills/video-library-skills/references/runtime-validation.md). No claim of universal engine, voice or provider compatibility is made.
 
 Third-party skill bodies are not bundled. These are original integration guides linked to their sources. Source inspection does not verify every upstream script, provider operation or media result. Older split HyperFrames skills and newer consolidated upstream guidance must be kept in compatible families.
+
+`doctor` reports missing, failing, below-minimum or unrecognized constrained executable versions as failures with exit 2. A passed check still does not prove render readiness. `audit` surfaces malformed/unreadable guides and missing explicit roots without discarding readable entries; incomplete inventory prevents resource locking. Pending candidates are excluded from execution routes. The selected child's actual media tools own file validation and decoding.
 
 ## Maintenance
 

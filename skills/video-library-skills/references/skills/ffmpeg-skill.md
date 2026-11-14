@@ -82,7 +82,33 @@ The plan reports the exact source and revision; it does not install anything. In
 
 **Source checked:** 2026-11-14. Recheck installed state in the current environment.
 
-This library review did not execute the skill or verify the quality of its generated media.
+Runtime verification is limited to the operations and environment recorded below:
+
+```json
+{
+  "checked_at": "2026-11-14",
+  "source_commit": "c74097e06565644f0cbfdc9482d3630df96bb28f",
+  "environment": {
+    "os": "Windows",
+    "python": "3.13.14",
+    "ffmpeg": "9.0.1"
+  },
+  "scope": [
+    "Synthetic silent video creation and probing",
+    "Dry-run followed by accurate 1s-to-4s cut from a 6s clip",
+    "360x640 padded output at 30 fps, 3s, 90 frames",
+    "Wrong aspect ratio, corrupt input and source overwrite rejected",
+    "Source hash preserved; three output frames visually inspected"
+  ],
+  "not_tested": [
+    "Speech quality",
+    "Persian captions",
+    "Other FFmpeg child operations",
+    "Other operating systems"
+  ],
+  "report": "references/runtime-validation.md"
+}
+```
 
 **Reviewed source revision:** `c74097e06565644f0cbfdc9482d3630df96bb28f`
 

@@ -110,25 +110,42 @@ def fingerprint(folder, portable_only=True):
 
 
 def skill_name(path):
-    body = Path(path).read_text(encoding="utf-8-sig")
-    match = re.search(r'^name:\s*[\"\']?([a-zA-Z0-9-]+)[\"\']?\s*$', body.split("---", 2)[1] if body.startswith("---") else "", re.M)
+    path = Path(path)
+    if path.stat().st_size > 2_000_000:
+        raise ValueError("SKILL.md exceeds the 2 MB inspection limit")
+    body = path.read_text(encoding="utf-8-sig")
+    header = re.match(r'\A---[ \t]*\r?\n(.*?)\r?\n---(?:\r?\n|$)', body, re.S)
+    match = re.search(r'^name:\s*[\"\']?([a-zA-Z0-9-]+)[\"\']?\s*$', header[1] if header else "", re.M)
     return match.group(1).lower() if match else None
 
 
-def inventory(roots):
+def inventory(roots, issues=None):
     found = {}
+    issues = issues if issues is not None else []
+    visited = set()
+    if not roots:
+        issues.append({"kind": "no-roots", "action": "Select an existing skill directory with --skills-dir."})
     for root in roots:
         root = Path(root).expanduser()
         if not root.is_dir():
+            issues.append({"path": str(root), "kind": "root-unavailable", "action": "Select an existing readable skill directory."})
             continue
         candidates = list(root.glob("*/SKILL.md")) + list(root.glob(".system/*/SKILL.md"))
         if (root / "SKILL.md").is_file():
             candidates.append(root / "SKILL.md")
         for p in candidates:
-            name = skill_name(p)
-            if not name:
-                continue
             resolved = str(p.parent.resolve())
+            if resolved in visited:
+                continue
+            visited.add(resolved)
+            try:
+                name = skill_name(p)
+                if not name:
+                    raise ValueError("Missing or invalid name/frontmatter")
+            except (OSError, ValueError) as exc:
+                issues.append({"path": str(p), "kind": "unreadable-identity", "error": str(exc),
+                               "action": "Repair the guide or select a narrower verified skill root."})
+                continue
             entries = found.setdefault(name, [])
             if any(x["path"] == resolved for x in entries):
                 continue
@@ -136,6 +153,8 @@ def inventory(roots):
                 entries.append({"path": resolved, **fingerprint(p.parent)})
             except (OSError, ValueError) as exc:
                 entries.append({"path": resolved, "error": str(exc)})
+                issues.append({"path": resolved, "kind": "unreadable-resources", "error": str(exc),
+                               "action": "Inspect the skill resources before use or locking."})
     return found
 
 
@@ -161,9 +180,12 @@ def validate_entry(entry, root, profiles, guides=True):
     guide = inside(root, entry["guide"])
     if guides and (not guide.is_file() or len(guide.read_text(encoding="utf-8")) < 400):
         raise ValueError("Missing or incomplete guide")
-    source = entry.get("source", {})
+    source = entry.get("source")
     if not isinstance(source, dict):
         raise ValueError("source must be an object; use null values inside it for unknown fields")
+    for key in ("repo", "path", "commit", "skill_sha256", "checked_at", "license"):
+        if source.get(key) is not None and not isinstance(source[key], str):
+            raise ValueError(f"source.{key} must be a string or null")
     if source.get("repo") and not REPO.fullmatch(source["repo"]):
         raise ValueError("Invalid GitHub repository")
     if source.get("path"):
@@ -182,6 +204,9 @@ def validate_entry(entry, root, profiles, guides=True):
         raise ValueError("cloud_required must be explicit")
     if set(entry["profiles"]) & {"fal", "elevenlabs", "heygen", "openai-audio"} and not entry["cloud_required"]:
         raise ValueError("Selected provider profiles require network access")
+    observations = entry.get("observed_local", [])
+    if not isinstance(observations, list) or any(not isinstance(x, dict) or not isinstance(x.get("tree_sha256"), str) or not HASH.fullmatch(x["tree_sha256"]) for x in observations):
+        raise ValueError("observed_local must contain objects with valid tree hashes")
 
 
 def validate_catalog(catalog, root, profiles, guides=True):
@@ -193,7 +218,12 @@ def validate_catalog(catalog, root, profiles, guides=True):
         if entry["id"] in seen:
             raise ValueError("Duplicate catalog identity")
         seen.add(entry["id"])
-    for flow in catalog.get("workflows", {}).values():
+    workflows = catalog.get("workflows", {})
+    if not isinstance(workflows, dict):
+        raise ValueError("workflows must be an object")
+    for flow in workflows.values():
+        if not isinstance(flow, dict) or not isinstance(flow.get("skills"), list) or not all(isinstance(x, str) for x in flow["skills"]):
+            raise ValueError("Each workflow must contain a list of skill IDs")
         if not set(flow["skills"]) <= seen:
             raise ValueError("Workflow references an unknown skill")
 
@@ -207,8 +237,12 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None):
     flow = catalog.get("workflows", {}).get(workflow) if workflow else None
     if workflow and flow is None:
         raise ValueError("Unknown workflow")
+    if stage and stage not in {e["stage"] for e in catalog["entries"]}:
+        raise ValueError("Unknown stage")
     scored = []
-    local = inventory(roots) if roots is not None else {}
+    issues = []
+    local = inventory(roots, issues) if roots is not None else {}
+    checked = roots is not None and not issues
     for entry in catalog["entries"]:
         if stage and entry["stage"] != stage:
             continue
@@ -222,28 +256,32 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None):
             score += 100 - flow["skills"].index(entry["id"])
         if not score and not stage:
             continue
-        excluded = entry["status"] == "blocked" or (offline and entry.get("cloud_required", False))
+        excluded = entry["status"] in ("candidate", "blocked") or (offline and entry.get("cloud_required", False))
         scored.append({"id": entry["id"], "title_fa": entry["title_fa"], "score": score,
                        "matched": tags, "status": entry["status"], "profiles": entry["profiles"],
                        "guide": entry["guide"], "excluded": excluded,
                        "reason": "cloud-required" if offline and entry.get("cloud_required") else entry["status"],
-                       "installed_copies": len(local.get(entry["name"], [])) if roots is not None else None,
-                       "installation_checked": roots is not None,
+                       "installed_copies": len(local.get(entry["name"], [])) if checked else None,
+                       "installation_checked": checked,
                        "runtime_verified": entry["runtime_verified"]})
     scored.sort(key=lambda x: (-x["score"], x["id"]))
     return {"advisory_only": True, "semantic_selection_required": True, "workflow": workflow,
+            "inventory_issues": issues,
             "matches": scored, "note": "Read selected guide and actual installed SKILL.md. Keyword matching does not understand negation or intent. No match means clarify; do not choose a default engine."}
 
 
 def audit(catalog, roots):
-    installed = inventory(roots)
+    issues = []
+    installed = inventory(roots, issues)
     rows = []
     for entry in catalog["entries"]:
         copies = installed.get(entry["name"], [])
         known = {x["tree_sha256"] for x in entry.get("observed_local", [])}
-        state = "missing" if not copies else "conflict" if len(copies) > 1 else "unreadable" if copies[0].get("error") else "baseline-match" if copies[0]["tree_sha256"] in known else "unrecognized-or-changed"
+        state = ("unknown" if issues else "missing") if not copies else "conflict" if len(copies) > 1 else "unreadable" if copies[0].get("error") else "baseline-match" if copies[0]["tree_sha256"] in known else "unrecognized-or-changed"
         rows.append({"id": entry["id"], "state": state, "copies": copies})
-    return {"checked_at": now(), "upstream_currency": "not-checked", "skills": rows}
+    return {"checked_at": now(), "upstream_currency": "not-checked", "skills": rows,
+            "pass": not issues, "scan_complete": not issues, "inventory_issues": issues,
+            "note": "pass describes inventory completeness, not installation or readiness of every catalog entry."}
 
 
 COMMANDS = {"python": [sys.executable, "--version"], "git": ["git", "--version"],
@@ -252,26 +290,68 @@ COMMANDS = {"python": [sys.executable, "--version"], "git": ["git", "--version"]
             "latex": ["latex", "--version"]}
 
 
+def validate_profiles(profiles):
+    if not isinstance(profiles, dict) or not profiles:
+        raise ValueError("Runtime profiles must be a nonempty object")
+    for name, profile in profiles.items():
+        if not isinstance(profile, dict):
+            raise ValueError(f"Invalid runtime profile: {name}")
+        for key in ("commands", "required", "optional"):
+            if not isinstance(profile.get(key), list) or not all(isinstance(x, str) for x in profile[key]):
+                raise ValueError(f"Invalid runtime profile list: {name}.{key}")
+        if not set(profile["commands"]) <= set(COMMANDS):
+            raise ValueError(f"Unknown executable in profile: {name}")
+        minimums = profile.get("minimum_versions", {})
+        if not isinstance(minimums, dict) or any(k not in profile["commands"] or not isinstance(v, str) or not re.fullmatch(r'\d+(?:\.\d+)+', v) for k, v in minimums.items()):
+            raise ValueError(f"Invalid minimum versions in profile: {name}")
+
+
+def version_tuple(value):
+    parts = tuple(int(x) for x in value.split("."))
+    return parts + (0,) * max(0, 4 - len(parts))
+
+
 def doctor(profiles, selected):
+    validate_profiles(profiles)
     required = set()
+    minimums = {}
     for name in selected:
         if name not in profiles:
             raise ValueError("Unknown runtime profile")
         required.update(profiles[name].get("commands", []))
+        for tool, minimum in profiles[name].get("minimum_versions", {}).items():
+            if tool not in minimums or version_tuple(minimum) > version_tuple(minimums[tool]):
+                minimums[tool] = minimum
     observations = []
+    issues = []
     for name in sorted(required):
         args = COMMANDS[name]
         executable = shutil.which(args[0])
-        row = {"tool": name, "available": bool(executable)}
+        row = {"tool": name, "available": bool(executable), "status": "missing"}
         if executable:
             try:
                 proc = subprocess.run([executable, *args[1:]], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10, shell=False)
                 lines = (proc.stdout or proc.stderr).splitlines()
-                row.update(exit_code=proc.returncode, version=lines[0] if lines else "unknown", path=executable)
+                row.update(exit_code=proc.returncode, version=lines[0] if lines else "unknown", path=executable,
+                           status="ok" if proc.returncode == 0 else "unusable")
+                if row["status"] == "ok" and name in minimums:
+                    prefix = r'v?' if name == "node" else re.escape(name) + (r'\s+version\s+n?' if name in ("ffmpeg", "ffprobe") else r'\s+v?')
+                    match = re.search(prefix + r'(\d+(?:\.\d+)+)', row["version"], re.I)
+                    row["minimum_version"] = minimums[name]
+                    if not match:
+                        row["status"] = "version-unknown"
+                    elif version_tuple(match[1]) < version_tuple(minimums[name]):
+                        row["status"] = "below-minimum"
             except (OSError, subprocess.TimeoutExpired) as exc:
-                row.update(error=type(exc).__name__)
+                row.update(error=type(exc).__name__, status="unusable")
+        if row["status"] != "ok":
+            issues.append({"tool": name, "kind": row["status"],
+                           "action": "Install or select a working compatible executable for the chosen profile, then rerun doctor. Do not upgrade unrelated tools."})
         observations.append(row)
-    return {"tools": observations, "profiles": {x: profiles[x] for x in selected},
+    return {"pass": not issues, "status": "blocked" if issues else "checks-passed", "issues": issues,
+            "scope": "executable presence, exit status and declared minimum versions", "ready_to_render": False,
+            "tools": observations, "profiles": {x: profiles[x] for x in selected},
+            "next": "Inspect the selected engine, project locks, fonts, models, credentials and input files; run its relevant smoke check. These requirements are not established by doctor.",
             "compatibility": "review-exact-requirements; executable presence is not a render test"}
 
 
@@ -307,7 +387,7 @@ def updates(catalog, ids=None, fetch=github):
                 if not SHA.fullmatch(head):
                     raise ValueError("Invalid upstream revision")
                 cache[repo] = {"head": head, "archived": bool(meta.get("archived")), "branch": meta["default_branch"]}
-            except (OSError, URLError, ValueError, KeyError) as exc:
+            except (OSError, URLError, ValueError, KeyError, TypeError) as exc:
                 cache[repo] = {"error": type(exc).__name__}
         result = cache[repo]
         if "error" in result:
@@ -318,7 +398,10 @@ def updates(catalog, ids=None, fetch=github):
 
 
 def make_lock(catalog, ids, roots, profiles):
-    installed = inventory(roots)
+    issues = []
+    installed = inventory(roots, issues)
+    if issues:
+        raise ValueError("Resolve inventory issues or select a narrower readable skill root before locking")
     by_id = {e["id"]: e for e in catalog["entries"]}
     skills, selected_profiles = [], set()
     for identity in ids:
@@ -336,10 +419,12 @@ def make_lock(catalog, ids, roots, profiles):
 
 
 def verify_lock(lock):
-    if lock.get("schema_version") != 1 or not lock.get("skills"):
+    if not isinstance(lock, dict) or lock.get("schema_version") != 1 or not isinstance(lock.get("skills"), list) or not lock["skills"]:
         raise ValueError("Unsupported or empty lock")
     results = []
     for item in lock["skills"]:
+        if not isinstance(item, dict) or not all(isinstance(item.get(k), str) and item[k] for k in ("id", "path", "tree_sha256")) or not HASH.fullmatch(item["tree_sha256"]) or not Path(item["path"]).is_absolute():
+            raise ValueError("Invalid lock entry: expected identity, absolute path and resource hash")
         try:
             current = fingerprint(item["path"])
             results.append({"id": item["id"], "state": "match" if current["tree_sha256"] == item["tree_sha256"] else "drift"})
@@ -391,11 +476,15 @@ def admit(candidate_path, review_path, catalog_path, root, profiles, apply=False
     catalog = read_json(catalog_path)
     expected = intake(candidate_path, catalog, root, profiles)
     review = read_json(review_path)
+    if not isinstance(review, dict):
+        raise ValueError("Review must be an object")
     if any(review.get(k) != expected[k] for k in ("schema_version", "candidate_sha256", "guide_sha256", "source_binding")):
         raise ValueError("Review does not bind the exact candidate, guide and staged skill tree")
     if review.get("decision") != "accept" or not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip():
         raise ValueError("An explicit reviewer acceptance is required")
     checks = review.get("checks", {})
+    if not isinstance(checks, dict):
+        raise ValueError("Review checks must be an object")
     if not all(isinstance(checks.get(k), str) and len(checks[k].strip()) >= 12 for k in REVIEW_FIELDS):
         raise ValueError("Specific review evidence is incomplete")
     entry = read_json(candidate_path)
@@ -429,7 +518,7 @@ def main(argv=None):
     router = sub.add_parser("route"); router.add_argument("query", nargs="?", default="")
     router.add_argument("--workflow"); router.add_argument("--stage"); router.add_argument("--offline", action="store_true")
     router.add_argument("--skills-dir", action="append")
-    au = sub.add_parser("audit"); au.add_argument("--skills-dir", action="append")
+    au = sub.add_parser("audit"); au.add_argument("--skills-dir", action="append"); au.add_argument("--skill", action="append")
     doc = sub.add_parser("doctor"); doc.add_argument("--profile", action="append", required=True)
     up = sub.add_parser("updates"); up.add_argument("--skill", action="append")
     lock = sub.add_parser("lock"); lock.add_argument("--skill", action="append", required=True); lock.add_argument("--skills-dir", action="append"); lock.add_argument("--out", required=True)
@@ -442,6 +531,7 @@ def main(argv=None):
     catalog_path = root / "catalog.json"
     catalog = read_json(catalog_path)
     profiles = read_json(root / "runtimes.json")["profiles"]
+    validate_profiles(profiles)
     validate_catalog(catalog, root, profiles)
     entries = {e["id"]: e for e in catalog["entries"]}
     command = args.command
@@ -454,7 +544,10 @@ def main(argv=None):
     elif command == "route":
         result = route(catalog, args.query, args.workflow, args.stage, args.offline, args.skills_dir)
     elif command == "audit":
-        result = audit(catalog, args.skills_dir or default_roots())
+        if args.skill and not set(args.skill) <= set(entries):
+            raise ValueError("Unknown skill identity")
+        selected_catalog = {"entries": [e for e in entries.values() if not args.skill or e["id"] in args.skill]}
+        result = audit(selected_catalog, args.skills_dir or [p for p in default_roots() if p.is_dir()])
     elif command == "doctor":
         result = doctor(profiles, args.profile)
     elif command == "updates":
@@ -462,7 +555,7 @@ def main(argv=None):
             raise ValueError("Unknown skill identity")
         result = updates(catalog, args.skill)
     elif command == "lock":
-        result = make_lock(catalog, args.skill, args.skills_dir or default_roots(), profiles)
+        result = make_lock(catalog, args.skill, args.skills_dir or [p for p in default_roots() if p.is_dir()], profiles)
         write_json(args.out, result)
     elif command == "verify-lock":
         result = verify_lock(read_json(args.file))
@@ -473,7 +566,7 @@ def main(argv=None):
     elif command == "admit":
         result = admit(args.candidate, args.review, catalog_path, root, profiles, args.apply)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 2 if result.get("pass") is False else 0
+    return 2 if result.get("pass") is False or result.get("state") in ("blocked", "review-required") else 0
 
 
 if __name__ == "__main__":

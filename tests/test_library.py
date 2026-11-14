@@ -55,7 +55,11 @@ class LibraryTests(unittest.TestCase):
     def test_seed_valid_and_complete(self):
         lib.validate_catalog(self.catalog,SKILL,self.profiles)
         self.assertEqual(len(self.catalog['entries']),50)
-        self.assertFalse(any(e['runtime_verified'] for e in self.catalog['entries']))
+        verified = [e for e in self.catalog['entries'] if e['runtime_verified']]
+        self.assertEqual([e['id'] for e in verified], ['ffmpeg-skill'])
+        self.assertEqual(verified[0]['runtime_evidence']['source_commit'], verified[0]['source']['commit'])
+        self.assertTrue(verified[0]['runtime_evidence']['scope'])
+        self.assertTrue(verified[0]['runtime_evidence']['not_tested'])
 
     def test_packaged_markdown_links_resolve(self):
         for path in SKILL.rglob('*.md'):
@@ -184,6 +188,14 @@ class LibraryTests(unittest.TestCase):
         p=subprocess.run([sys.executable,str(SKILL/'scripts/library.py'),'route','--workflow','preproduction'],cwd=self.root,capture_output=True,text=True,encoding='utf-8')
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)['matches'][0]['id'],'persian-writing')
+
+    def test_malformed_review_preserves_catalog(self):
+        c,cat=self.candidate();r=self.accepted_review(c,cat);before=cat.read_bytes()
+        original=lib.read_json(r)
+        for malformed in ([],dict(original,checks=None)):
+            lib.write_json(r,malformed,replace=True)
+            with self.assertRaises(ValueError):lib.admit(c,r,cat,self.root,self.profiles,True)
+            self.assertEqual(cat.read_bytes(),before)
 
 
 if __name__=='__main__':unittest.main()

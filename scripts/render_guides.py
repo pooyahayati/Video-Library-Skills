@@ -70,7 +70,8 @@ def render(root, readme=None):
                   '## Version and evidence', '', '**Status:** ' + LABELS[entry['status']] + '.', '',
                   '**Source checked:** ' + (source.get('checked_at') or 'Not recorded') + '. Recheck installed state in the current environment.', '']
         if entry.get('runtime_verified'):
-            lines += ['Runtime verification is limited to this recorded evidence: ' + str(entry['runtime_evidence'])]
+            lines += ['Runtime verification is limited to the operations and environment recorded below:', '',
+                      '```json', json.dumps(entry['runtime_evidence'], ensure_ascii=False, indent=2), '```']
         else:
             lines += ['This library review did not execute the skill or verify the quality of its generated media.']
         if source.get('commit'):
