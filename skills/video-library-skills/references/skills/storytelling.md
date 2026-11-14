@@ -33,7 +33,18 @@ Inspect model inputs, current pricing and the cost ceiling before submission. Ke
 - Required: genmedia CLI or supported fal connector; Internet; Provider account and credit.
 - Conditional: FAL_KEY through provider-supported secret configuration.
 
-**Cost:** Provider credits are required for generation; text planning may not incur generation cost.
+**Usage cost:** Paid. The described generation workflow uses fal; a script-only task can use the separate local planning route.
+
+Cost evidence checked 2026-11-14: [Source 1](https://fal.ai/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Local script and storyboard planning](../alternatives/local-planning.md): Create a script, shot list and storyboard descriptions from supplied facts and references without purchasing generated media. No extra media-service fee; does not generate finished pictures, speech or video.
+- [Wan local generated shots](../alternatives/local-video.md): Generate actual video shots locally with the reviewed Wan2.1 family, then assemble them with the editing route. Local compute can be slow; image conditioning, identity continuity and camera control depend on the chosen checkpoint. This is not an API-compatible replacement.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

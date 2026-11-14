@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 - 2026-11-14
+
+- Add Free, Paid and Mixed usage-cost labels to all 50 README/catalog rows and child guides, with dated official evidence and clear API/account/license boundaries.
+- Add 12 documented free production routes covering planning, images, generated shots, speech, transcription, talking portraits, music, sound design, separation, dubbing, editing and motion.
+- Distinguish upstream runtime repositories and composed recipes from installable agent skills; record reviewed revisions without claiming runtime verification.
+- Add `route --budget free` and scoped `alternatives --skill` inspection. Preserve offline, engine and user-choice constraints without automatic paid fallback.
+- Require dated cost metadata and stage-relevant free coverage for Paid/Mixed entries in the current catalog and future intake. Legacy schema-1 catalogs remain readable with unreviewed costs.
+
 ## 0.3.0 - 2026-11-14
 
 - Add adaptive needs discovery, goal/audience clarification, proposed video structure and a concise headed-bullet production route.

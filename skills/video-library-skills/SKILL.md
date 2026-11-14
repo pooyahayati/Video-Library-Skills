@@ -4,7 +4,7 @@ description: Clarify a user's video goal and requirements, propose a practical v
 license: MIT
 metadata:
   author: Pooya Hayati
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # Video Library Skills
@@ -21,11 +21,14 @@ Use [needs discovery](references/discovery.md) for ambiguous or new video work. 
 
 Propose a structure appropriate to the artifact: scene/beat order, each part's purpose, likely visuals and audio, and tentative timing if a duration is known. Label the structure and any estimates as proposals. For trimming, captioning or an existing edit, preserve the requested scope instead of inventing a new narrative. Keep the brief current when the user changes the goal.
 
+Resolve cost preferences through [costs and free choices](references/costs.md). Each entry is Free, Paid or Mixed for its described usage, with separate dated evidence. For a Paid or Mixed step, compare a feasible documented free alternative with the paid route, including hardware, rights and capability differences. Reuse an existing budget choice; ask only if an unresolved choice changes spending or the result. A public repository, free website plan or trial credit does not prove free API usage. Do not silently replace an engine or reduce the requested capability.
+
 ## Report a short route, then execute
 
 Before substantial execution, give 4-6 short bullets in the user's language: **Goal/output**, **Proposed structure**, **Inputs/gaps**, **Route/selected skills**, **Requirements/blockers**, **Next step**. Combine irrelevant rows or omit them. Keep each bullet to one short sentence; do not dump the catalog or internal logs. If essential answers are pending, call the route provisional and ask only the questions that unlock the next decision. This is a concise working plan, not a new mandatory approval gate.
 
 1. Choose the smallest useful route in [routing](references/routing.md). Use `catalog.json` or `python scripts/library.py route "<request>"` for candidates; the CLI is a substring search aid, **not a semantic decision engine**. Resolve negation, named engines, lack of input, optional steps and offline constraints yourself. Use `--workflow` when intent is known. Do not send an offline request to a paid cloud engine.
+   For a free-only budget use `--budget free`; Paid/Mixed candidates stay excluded until an appropriate free branch is selected and checked. Inspect returned `free_alternatives` or `alternatives --skill <id>`. Some are runtime recipes, not agent skills; read their guides and do not pass runtime repositories to a skill installer.
 2. Read only each selected [entry guide](references/catalog.md), then the actual installed child's `SKILL.md` and required references. The catalog is not a substitute for the current child instructions. For a HyperFrames project load its selected `hyperframes` entrypoint first; for Remotion or another explicit engine honor that choice.
 3. Check installed presence and conflicts with `python scripts/library.py audit --skill <id>` (repeat `--skill` as needed). Inspect `inventory_issues`; an incomplete scan cannot establish absence or resolve duplicates. Multiple copies require an explicit root selection, based on project evidence or user preference. The same name can be different products (especially `figma`) or different generations. A matching name is not identity proof.
 4. Select only applicable profiles in [dependencies](references/dependencies.md). Use `doctor` to detect missing/unusable executables and declared minimum-version failures, then check actual engine requirements and relevant package locks. `checks-passed` is not readiness to render. Python is sufficient for the library. FFmpeg is a media tool; Next.js is conditional on building a web application.
@@ -36,6 +39,7 @@ Before substantial execution, give 4-6 short bullets in the user's language: **G
 ## Library maintenance
 
 - List/search/show: `list`, `route`, `show <id>`.
+- Cost choices: `alternatives --skill <id>` and `route --budget free`; report the chosen cost branch and practical limitations.
 - Installed audit: `audit --skill <id> --skills-dir <root>` (repeat either option as needed). Defaults inspect existing user Codex and agents skill roots; plugin roots must be supplied when needed.
 - Remote changes: `updates --skill <id>` queries only public GitHub metadata, reports uncertainty on failure, and never updates installed skills. A repository change means review the selected skill's diff, not automatically upgrade it.
 - Reproducible project: `lock --skill <id> --skills-dir <one-root> --out <new-lock.json>` records exact installed trees and runtime observations. `verify-lock <file>` detects resource drift. Native project dependency lockfiles still own engine/package reproducibility.
@@ -56,6 +60,7 @@ For Persian output, lead prose with Persian, keep technical names/code in separa
 
 - [Getting started](references/getting-started.md): human setup and example requests.
 - [Needs discovery](references/discovery.md): goal clarification, adaptive questions, proposed structure and the short route report.
+- [Costs and free choices](references/costs.md): Free/Paid/Mixed definitions, official evidence, free alternatives and budget-aware selection.
 - [Diagnostics](references/diagnostics.md): readiness evidence, execution errors and recovery.
 - [Runtime evaluation](references/runtime-validation.md): observed practical tests and their limits.
 - [Routing](references/routing.md): stages, engine choices and handoff contract.

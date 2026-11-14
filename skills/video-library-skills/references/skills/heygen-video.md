@@ -32,7 +32,18 @@ Record the avatar ID, processing state and actual output file.
 
 - Required: HeyGen account; Internet; Supported CLI or connector; Credit for the chosen operation.
 
-**Cost:** Depends on the account and available service credits.
+**Usage cost:** Paid. HeyGen API generation is paid separately from website plans.
+
+Cost evidence checked 2026-11-14: [Source 1](https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [SadTalker local talking portrait](../alternatives/local-avatar.md): Animate an authorized portrait using a supplied narration track with SadTalker. An older talking-portrait pipeline, not a full-body studio avatar or multilingual translation service. Visual quality and modern-platform setup are unverified here.
+- [Wan local generated shots](../alternatives/local-video.md): Generate actual video shots locally with the reviewed Wan2.1 family, then assemble them with the editing route. Local compute can be slow; image conditioning, identity continuity and camera control depend on the chosen checkpoint. This is not an API-compatible replacement.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

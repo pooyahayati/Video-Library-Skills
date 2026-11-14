@@ -33,7 +33,11 @@ Keep plugin, CLI and skill generations compatible. Do not combine an older guide
 - Required: Exact HyperFrames CLI from the installed skill or plugin manifest; Node.js version compatible with that CLI; Renderer/browser required by that release.
 - Conditional: Local model downloads; Provider credentials for selected media; Fonts and codec-specific tools.
 
-**Cost:** Depends on the selected media and services.
+**Usage cost:** Free. The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.
+
+Cost evidence checked 2026-11-14: [Source 1](https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

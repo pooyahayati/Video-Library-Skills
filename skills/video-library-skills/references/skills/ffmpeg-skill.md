@@ -33,7 +33,11 @@ Check the installed build, codecs and filters. A Python wrapper does not replace
 - Required: FFmpeg >=6.1 for the cataloged ffmpeg-skill; Python >=3.10.
 - Conditional: libass and shaping-capable fonts for Persian subtitles; GPU encoder if supported by the installed build.
 
-**Cost:** No mandatory cloud service.
+**Usage cost:** Free. Local processing has no service charge; hardware and the chosen build/codec licenses remain separate.
+
+Cost evidence checked 2026-11-14: [Source 1](https://ffmpeg.org/), [Source 2](https://github.com/kajisho5/ffmpeg-skill/blob/c74097e06565644f0cbfdc9482d3630df96bb28f/SKILL.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

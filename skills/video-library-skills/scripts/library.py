@@ -226,13 +226,76 @@ def validate_catalog(catalog, root, profiles, guides=True):
             raise ValueError("Each workflow must contain a list of skill IDs")
         if not set(flow["skills"]) <= seen:
             raise ValueError("Workflow references an unknown skill")
+    if catalog.get("cost_policy_version") is not None:
+        validate_costs(catalog, root, guides)
+
+
+def validate_costs(catalog, root, guides=True):
+    if catalog.get("cost_policy_version") != 1:
+        raise ValueError("Unsupported cost policy version")
+    routes = catalog.get("free_routes")
+    if not isinstance(routes, dict) or not routes:
+        raise ValueError("Cost policy requires free routes")
+    entries = {e["id"]: e for e in catalog["entries"]}
+    for identity, option in routes.items():
+        if not IDENT.fullmatch(identity) or not isinstance(option, dict):
+            raise ValueError("Invalid free route identity")
+        if option.get("kind") not in ("runtime-route", "skill-route", "composed-route") or option.get("usage_cost") != "free":
+            raise ValueError("Free route must identify its kind and no-fee usage")
+        for key in ("title", "scope", "tradeoffs", "checked_at"):
+            if not isinstance(option.get(key), str) or not option[key].strip():
+                raise ValueError(f"Free route lacks {key}")
+        for key in ("stages", "requirements"):
+            if not isinstance(option.get(key), list) or not option[key] or not all(isinstance(x, str) and x.strip() for x in option[key]):
+                raise ValueError(f"Invalid free route {key}")
+        if not isinstance(option.get("skill_ids"), list) or not all(isinstance(x, str) and x in entries for x in option["skill_ids"]):
+            raise ValueError("Free route references an unknown skill")
+        guide = inside(root, option.get("guide"))
+        if guides and (not guide.is_file() or len(guide.read_text(encoding="utf-8")) < 400):
+            raise ValueError("Missing free route guide")
+        if not isinstance(option.get("runtime_verified"), bool) or (option["runtime_verified"] and not option.get("runtime_evidence")):
+            raise ValueError("Free route runtime evidence must be explicit")
+        sources = option.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError("Free route requires pinned source evidence")
+        for source in sources:
+            if not isinstance(source, dict) or not isinstance(source.get("repo"), str) or not REPO.fullmatch(source["repo"]) or not isinstance(source.get("commit"), str) or not SHA.fullmatch(source["commit"]):
+                raise ValueError("Invalid free route source revision")
+    for entry in entries.values():
+        cost = entry.get("usage_cost")
+        if cost not in ("free", "paid", "mixed"):
+            raise ValueError("Each skill requires Free, Paid or Mixed usage_cost")
+        evidence = entry.get("cost_evidence")
+        if not isinstance(evidence, dict) or not isinstance(evidence.get("checked_at"), str) or not evidence["checked_at"] or not isinstance(evidence.get("sources"), list) or not evidence["sources"] or not all(isinstance(x, str) and x.startswith("https://") for x in evidence["sources"]):
+            raise ValueError("Cost classification requires dated source links")
+        options = entry.get("free_alternatives")
+        if not isinstance(options, list) or not all(isinstance(x, str) and x in routes for x in options):
+            raise ValueError("Unknown free alternative")
+        if cost != "free" and not options:
+            raise ValueError("Paid or mixed usage needs an explicit free alternative")
+        if options and not any(entry["stage"] in routes[x]["stages"] for x in options):
+            raise ValueError("Free alternatives do not cover the skill's stage")
+
+
+def free_options(catalog, identities):
+    selected = {}
+    for entry in catalog["entries"]:
+        if entry["id"] not in identities:
+            continue
+        for identity in entry.get("free_alternatives", []):
+            option = catalog.get("free_routes", {}).get(identity)
+            if option:
+                selected.setdefault(identity, {"id": identity, **option, "for_skills": []})["for_skills"].append(entry["id"])
+    return list(selected.values())
 
 
 def normalize(text):
     return text.lower().replace("ي", "ی").replace("ك", "ک").replace("\u200c", " ")
 
 
-def route(catalog, query, workflow=None, stage=None, offline=False, roots=None):
+def route(catalog, query, workflow=None, stage=None, offline=False, roots=None, budget="any"):
+    if budget not in ("any", "free"):
+        raise ValueError("Unknown budget preference")
     q = normalize(query)
     flow = catalog.get("workflows", {}).get(workflow) if workflow else None
     if workflow and flow is None:
@@ -256,17 +319,24 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None):
             score += 100 - flow["skills"].index(entry["id"])
         if not score and not stage:
             continue
-        excluded = entry["status"] in ("candidate", "blocked") or (offline and entry.get("cloud_required", False))
+        reason = entry["status"]
+        excluded = entry["status"] in ("candidate", "blocked")
+        if not excluded and offline and entry.get("cloud_required", False):
+            excluded, reason = True, "cloud-required"
+        if not excluded and budget == "free" and entry.get("usage_cost") != "free":
+            excluded, reason = True, "budget-paid" if entry.get("usage_cost") == "paid" else "free-route-selection-required"
         scored.append({"id": entry["id"], "title_fa": entry["title_fa"], "score": score,
                        "matched": tags, "status": entry["status"], "profiles": entry["profiles"],
                        "guide": entry["guide"], "excluded": excluded,
-                       "reason": "cloud-required" if offline and entry.get("cloud_required") else entry["status"],
+                       "reason": reason, "usage_cost": entry.get("usage_cost", "unreviewed"),
+                       "cost_note": entry["cost_fa"], "free_alternatives": entry.get("free_alternatives", []),
                        "installed_copies": len(local.get(entry["name"], [])) if checked else None,
                        "installation_checked": checked,
                        "runtime_verified": entry["runtime_verified"]})
     scored.sort(key=lambda x: (-x["score"], x["id"]))
-    return {"advisory_only": True, "semantic_selection_required": True, "workflow": workflow,
+    return {"advisory_only": True, "semantic_selection_required": True, "workflow": workflow, "budget": budget,
             "inventory_issues": issues,
+            "free_alternatives": free_options(catalog, {x["id"] for x in scored}),
             "matches": scored, "note": "Read selected guide and actual installed SKILL.md. Keyword matching does not understand negation or intent. No match means clarify; do not choose a default engine."}
 
 
@@ -452,6 +522,8 @@ def intake(candidate_path, catalog, root, profiles):
     validate_entry(entry, root, profiles)
     if entry["id"] in {x["id"] for x in catalog["entries"]}:
         raise ValueError("Identity already exists; perform a reviewed update instead")
+    if catalog.get("cost_policy_version") is not None:
+        validate_costs({**catalog, "entries": [*catalog["entries"], entry]}, root)
     submission = entry.get("submission")
     if not isinstance(submission, dict):
         raise ValueError("submission must be an object containing local_path")
@@ -518,6 +590,8 @@ def main(argv=None):
     router = sub.add_parser("route"); router.add_argument("query", nargs="?", default="")
     router.add_argument("--workflow"); router.add_argument("--stage"); router.add_argument("--offline", action="store_true")
     router.add_argument("--skills-dir", action="append")
+    router.add_argument("--budget", choices=("any", "free"), default="any")
+    alternatives = sub.add_parser("alternatives"); alternatives.add_argument("--skill", action="append")
     au = sub.add_parser("audit"); au.add_argument("--skills-dir", action="append"); au.add_argument("--skill", action="append")
     doc = sub.add_parser("doctor"); doc.add_argument("--profile", action="append", required=True)
     up = sub.add_parser("updates"); up.add_argument("--skill", action="append")
@@ -538,11 +612,16 @@ def main(argv=None):
     if command == "validate":
         result = {"pass": True, "entries": len(entries), "library_version": catalog["version"]}
     elif command == "list":
-        result = {"entries": [{k: e[k] for k in ("id", "title_fa", "stage", "status")} for e in entries.values()], "workflows": catalog["workflows"]}
+        result = {"entries": [{**{k: e[k] for k in ("id", "title_fa", "stage", "status")}, "usage_cost": e.get("usage_cost", "unreviewed")} for e in entries.values()], "workflows": catalog["workflows"]}
     elif command == "show":
         result = entries[args.id]
     elif command == "route":
-        result = route(catalog, args.query, args.workflow, args.stage, args.offline, args.skills_dir)
+        result = route(catalog, args.query, args.workflow, args.stage, args.offline, args.skills_dir, args.budget)
+    elif command == "alternatives":
+        if args.skill and not set(args.skill) <= set(entries):
+            raise ValueError("Unknown skill identity")
+        result = {"advisory_only": True, "free_alternatives": free_options(catalog, set(args.skill or entries)),
+                  "note": "Free means no extra provider/software fee for the documented local route. Check hardware, model rights and scope; these routes are not automatically installed or runtime verified."}
     elif command == "audit":
         if args.skill and not set(args.skill) <= set(entries):
             raise ValueError("Unknown skill identity")

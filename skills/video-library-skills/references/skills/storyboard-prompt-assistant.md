@@ -32,7 +32,11 @@ Text planning does not require a rendering engine.
 
 - Required: Compatible agent.
 
-**Cost:** No separate media-generation cost.
+**Usage cost:** Free. Text planning adds no media-service fee; existing agent access is separate.
+
+Cost evidence checked 2026-11-14: [Source 1](https://github.com/promptmetrics/video-skill/blob/544723f3c185ffa67d158958eb1d0fee128a1781/skills/video-skill/SKILL.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

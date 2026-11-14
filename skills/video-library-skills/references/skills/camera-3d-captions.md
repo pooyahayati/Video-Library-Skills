@@ -33,7 +33,18 @@ Read versions from the selected installation and project lock. Initial model dow
 - Required: HyperFrames caption runtime from the selected installed guide; Bash for the observed local workflow; Project-local Sharp, Puppeteer/Chromium and GSAP; Transcription/alignment models; Persian font.
 - Conditional: Subject matting model for behind-subject text.
 
-**Cost:** Depends on the selected media and services.
+**Usage cost:** Mixed. Local supplied-transcript captions can avoid provider charges; transcription/media choices may add costs.
+
+Cost evidence checked 2026-11-14: [Source 1](https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md), [Source 2](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/README.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+- [FFmpeg and Shotcut local editing](../alternatives/local-editing.md): Trim, combine, encode, mix and add ordinary captions locally, with an editable Shotcut timeline when needed. Ordinary captions and editing do not reproduce every depth-aware/VFX caption treatment or proprietary-editor interchange format.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

@@ -33,7 +33,18 @@ Acceptance requires actual timeline import in the target editor. A cut list is n
 - Required: Target editor with EDL/FCPXML import; Transcription dependencies selected by the skill.
 - Conditional: Local speech model or authorized cloud transcription.
 
-**Cost:** Depends on the transcription tool and destination editor.
+**Usage cost:** Mixed. Cost depends on transcription and the target editor; a free local editor is available, but interchange compatibility must be tested.
+
+Cost evidence checked 2026-11-14: [Source 1](https://shotcut.org/), [Source 2](https://developers.openai.com/api/docs/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+- [FFmpeg and Shotcut local editing](../alternatives/local-editing.md): Trim, combine, encode, mix and add ordinary captions locally, with an editable Shotcut timeline when needed. Ordinary captions and editing do not reproduce every depth-aware/VFX caption treatment or proprietary-editor interchange format.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

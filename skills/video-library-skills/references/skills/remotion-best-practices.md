@@ -33,7 +33,17 @@ Review engine and rendering-service licensing separately from the guide license.
 - Required: Compatible Node.js; Matching exact Remotion packages and React peer versions; Browser/render dependencies.
 - Conditional: FFmpeg/ffprobe for inspection.
 
-**Cost:** Cost and licensing depend on usage; not verified in this review.
+**Usage cost:** Mixed. Remotion has conditional free-license eligibility and paid company licensing; verify the actual organization and use.
+
+Cost evidence checked 2026-11-14: [Source 1](https://www.remotion.dev/pricing), [Source 2](https://www.remotion.dev/docs/license/faq), [Source 3](https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [HyperFrames local motion and supplied assets](../alternatives/local-motion.md): Render HTML motion, presentations and explainers locally using supplied assets or separately selected free media routes. Local rendering has no per-render fee; optional hosted media/cloud compute are separate. This does not silently migrate an existing Remotion project or replace private Figma access.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

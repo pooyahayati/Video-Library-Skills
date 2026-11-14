@@ -32,7 +32,18 @@ Text planning does not require a rendering engine.
 
 - Required: Compatible agent.
 
-**Cost:** Depends on the workflow and external services.
+**Usage cost:** Mixed. Supplied-reference text work can avoid extra service fees; scraping/model services have quotas and paid routes.
+
+Cost evidence checked 2026-11-14: [Source 1](https://apify.com/pricing), [Source 2](https://ai.google.dev/gemini-api/docs/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Local script and storyboard planning](../alternatives/local-planning.md): Create a script, shot list and storyboard descriptions from supplied facts and references without purchasing generated media. No extra media-service fee; does not generate finished pictures, speech or video.
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

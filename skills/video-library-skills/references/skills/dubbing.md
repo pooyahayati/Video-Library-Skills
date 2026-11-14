@@ -32,7 +32,17 @@ Verify model access and Persian quality with the actual account and an authorize
 
 - Required: Internet; ElevenLabs account and ELEVENLABS_API_KEY; Runtime required by the selected skill.
 
-**Cost:** Depends on the account and usage.
+**Usage cost:** Paid. The selected dubbing API/Studio route is priced; check exact endpoint access and output rights.
+
+Cost evidence checked 2026-11-14: [Source 1](https://elevenlabs.io/pricing/api), [Source 2](https://elevenlabs.io/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Local transcription, translation and new narration](../alternatives/local-dubbing.md): Combine local transcription, reviewed translation, recorded/Piper narration and local editing to make a dubbed version. More manual work; does not promise cloned voices, automatic lip synchronization or identical speaker identity.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

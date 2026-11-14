@@ -33,7 +33,11 @@ Test Persian text and formulas in a short scene. Installation depends on the ope
 - Required: Manim Community in an isolated environment; Renderer/system libraries required by that version.
 - Conditional: LaTeX for Tex/MathTex; Persian shaping-capable font.
 
-**Cost:** Local execution; voice services are separate.
+**Usage cost:** Free. Local animation adds no media-service fee; compatible local dependencies are required.
+
+Cost evidence checked 2026-11-14: [Source 1](https://www.manim.community/).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

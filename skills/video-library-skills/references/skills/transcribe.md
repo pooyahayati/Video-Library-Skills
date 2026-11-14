@@ -32,7 +32,17 @@ Credentials and usage costs apply to the service route. Transcription differs fr
 
 - Required: Internet; OPENAI_API_KEY; Pinned Python packages required by the chosen skill.
 
-**Cost:** Depends on service usage.
+**Usage cost:** Paid. The hosted transcription API is metered; the open-source local Whisper route is a separate tool.
+
+Cost evidence checked 2026-11-14: [Source 1](https://developers.openai.com/api/docs/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

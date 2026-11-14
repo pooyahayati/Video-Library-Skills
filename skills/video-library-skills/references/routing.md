@@ -4,6 +4,8 @@ Select by requested artifact and constraints before searching names. The CLI del
 
 First complete the relevant [needs discovery](discovery.md), propose a structure grounded in available assets, and give the short route report. Raw-query matches can include negated engines, paid services and migration skills: resolve those semantically before selecting a workflow. `candidate` and `blocked` entries are excluded; an explicit offline flag also excludes mandatory cloud routes. Planning-only requests stop at the requested planning artifact and do not require the later render stack.
 
+Apply the user's cost preference separately from network access. [Cost choices](costs.md) provides dated Free/Paid/Mixed labels and free runtime/skill recipes. `--budget free` excludes Paid/Mixed candidates from direct selection and returns alternatives for comparison. Read their actual scope and hardware requirements; selecting a free recipe does not authorize replacing an existing engine or accepting a weaker result.
+
 | Result | Route | Material distinction |
 |---|---|---|
 | Script / boards only | `preproduction` | Text planning; no renderer or provider account required |

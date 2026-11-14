@@ -33,7 +33,20 @@ Keep plugin, CLI and skill generations compatible. Do not combine an older guide
 - Required: Exact HyperFrames CLI from the installed skill or plugin manifest; Node.js version compatible with that CLI; Renderer/browser required by that release.
 - Conditional: Local model downloads; Provider credentials for selected media; Fonts and codec-specific tools.
 
-**Cost:** Local execution; external services depend on the chosen route.
+**Usage cost:** Mixed. Supplied/local media and hosted paid media are separate branches; select each asset source explicitly.
+
+Cost evidence checked 2026-11-14: [Source 1](https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Piper or recorded narration](../alternatives/local-speech.md): Create local narration with Piper and a suitable voice, or record the user's own voice when a suitable model is unavailable. Voice expressiveness and language quality vary. This route does not promise voice cloning; recording requires human effort.
+- [Audacity recording, effects and mixing](../alternatives/local-audio.md): Record narration or original sound effects, synthesize basic tones/noise, and edit/mix local audio in Audacity. Manual recording and sound design replace prompt-based effects generation; this is not equivalent to a text-to-sound API.
+- [ComfyUI local image generation](../alternatives/local-images.md): Generate still images locally with ComfyUI and a downloadable model such as FLUX.1-schnell. Setup and memory demands vary by model; reference identity, image editing and text quality are not equivalent across models.
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

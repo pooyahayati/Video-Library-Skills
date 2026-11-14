@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed_at": "2026-11-14",
   "entries": [
     {
@@ -55,10 +55,18 @@
         "Check that the reading time fits the intended video."
       ],
       "guide": "references/skills/persian-writing.md",
-      "cost_fa": "No separate media-generation cost.",
+      "cost_fa": "Text planning adds no media-service fee; existing agent access is separate.",
       "persian_fa": "Designed specifically for Persian writing.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/promptmetrics/video-skill/blob/544723f3c185ffa67d158958eb1d0fee128a1781/skills/video-skill/SKILL.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-creative",
@@ -113,10 +121,18 @@
         "Check key-frame readability before animation."
       ],
       "guide": "references/skills/hyperframes-creative.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "reels-scripting",
@@ -170,10 +186,22 @@
         "Read the script against the target duration."
       ],
       "guide": "references/skills/reels-scripting.md",
-      "cost_fa": "Depends on the workflow and external services.",
+      "cost_fa": "Supplied-reference text work can avoid extra service fees; scraping/model services have quotas and paid routes.",
       "persian_fa": "Review the register and naturalness of Persian wording.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-planning",
+        "local-transcription"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://apify.com/pricing",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ]
+      }
     },
     {
       "id": "video-skill",
@@ -221,10 +249,18 @@
         "Label the planning package as text, not a rendered film."
       ],
       "guide": "references/skills/video-skill.md",
-      "cost_fa": "No separate media-generation cost.",
+      "cost_fa": "Text planning adds no media-service fee; existing agent access is separate.",
       "persian_fa": "Can be directed in Persian; editorial review remains necessary.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/promptmetrics/video-skill/blob/544723f3c185ffa67d158958eb1d0fee128a1781/skills/video-skill/SKILL.md"
+        ]
+      }
     },
     {
       "id": "storyboard-prompt-assistant",
@@ -271,10 +307,18 @@
         "Maintain character and environment continuity."
       ],
       "guide": "references/skills/storyboard-prompt-assistant.md",
-      "cost_fa": "No separate media-generation cost.",
+      "cost_fa": "Text planning adds no media-service fee; existing agent access is separate.",
       "persian_fa": "Review Persian text before downstream use.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/promptmetrics/video-skill/blob/544723f3c185ffa67d158958eb1d0fee128a1781/skills/video-skill/SKILL.md"
+        ]
+      }
     },
     {
       "id": "imagegen",
@@ -329,10 +373,21 @@
         "Inspect text and facial details at the intended display size."
       ],
       "guide": "references/skills/imagegen.md",
-      "cost_fa": "Depends on the selected tool and account.",
+      "cost_fa": "Cost depends on the selected image tool/account; host quota and metered generation differ. Local image generation is a separate alternative.",
       "persian_fa": "Inspect Persian text within the actual generated image.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-images"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+        ]
+      }
     },
     {
       "id": "character-sheet-skill",
@@ -388,10 +443,21 @@
         "Do not treat a reference sheet as a guarantee of later model output."
       ],
       "guide": "references/skills/character-sheet-skill.md",
-      "cost_fa": "Depends on the image-generation tool.",
+      "cost_fa": "Cost depends on the selected image tool/account; host quota and metered generation differ. Local image generation is a separate alternative.",
       "persian_fa": "Review written labels and annotations.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-images"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+        ]
+      }
     },
     {
       "id": "character-design",
@@ -438,10 +504,21 @@
         "Record the model and reference inputs."
       ],
       "guide": "references/skills/character-design.md",
-      "cost_fa": "Provider credits are required for generation; text planning may not incur generation cost.",
+      "cost_fa": "Generated media uses the fal provider; planning text does not establish a free generation entitlement.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-images",
+        "local-video"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://fal.ai/pricing"
+        ]
+      }
     },
     {
       "id": "cinematography",
@@ -488,10 +565,21 @@
         "Distinguish camera movement from subject movement."
       ],
       "guide": "references/skills/cinematography.md",
-      "cost_fa": "Provider credits are required for generation; text planning may not incur generation cost.",
+      "cost_fa": "Generated media uses the fal provider; planning text does not establish a free generation entitlement.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-images",
+        "local-video"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://fal.ai/pricing"
+        ]
+      }
     },
     {
       "id": "media-use",
@@ -554,10 +642,23 @@
         "Record the source and usage rights of every asset."
       ],
       "guide": "references/skills/media-use.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Supplied/local media and hosted paid media are separate branches; select each asset source explicitly.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-speech",
+        "local-audio",
+        "local-images",
+        "local-transcription"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "text-to-speech",
@@ -605,10 +706,22 @@
         "Fit narration duration to scene timing."
       ],
       "guide": "references/skills/text-to-speech.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-speech"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform"
+        ]
+      }
     },
     {
       "id": "speech",
@@ -654,10 +767,20 @@
         "Do not promise custom voice creation outside the skill's scope."
       ],
       "guide": "references/skills/speech.md",
-      "cost_fa": "Depends on service usage.",
+      "cost_fa": "The selected speech API is metered; account credits do not make it an unlimited free local engine.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-speech"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      }
     },
     {
       "id": "voice-isolator",
@@ -704,10 +827,23 @@
         "Reject noise reduction that makes speech unnaturally distorted."
       ],
       "guide": "references/skills/voice-isolator.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-separation",
+        "local-audio"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform"
+        ]
+      }
     },
     {
       "id": "dubbing",
@@ -752,10 +888,21 @@
         "Test the output language and voice with the actual account."
       ],
       "guide": "references/skills/dubbing.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "The selected dubbing API/Studio route is priced; check exact endpoint access and output rights.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-dubbing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/pricing"
+        ]
+      }
     },
     {
       "id": "genmedia",
@@ -801,10 +948,21 @@
         "Verify that the downloaded result matches the requested media type."
       ],
       "guide": "references/skills/genmedia.md",
-      "cost_fa": "Provider credits are required for generation; text planning may not incur generation cost.",
+      "cost_fa": "The selected hosted-generation route is metered; temporary credits are not a durable free alternative.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-video",
+        "local-images"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://fal.ai/pricing"
+        ]
+      }
     },
     {
       "id": "storytelling",
@@ -850,10 +1008,21 @@
         "Distinguish the plan from a rendered film."
       ],
       "guide": "references/skills/storytelling.md",
-      "cost_fa": "Provider credits are required for generation; text planning may not incur generation cost.",
+      "cost_fa": "The described generation workflow uses fal; a script-only task can use the separate local planning route.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-planning",
+        "local-video"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://fal.ai/pricing"
+        ]
+      }
     },
     {
       "id": "storyboard-to-short-film",
@@ -901,10 +1070,21 @@
         "Deliver the complete film, editable shots and source list."
       ],
       "guide": "references/skills/storyboard-to-short-film.md",
-      "cost_fa": "Provider credits are required for generation; text planning may not incur generation cost.",
+      "cost_fa": "The selected hosted-generation route is metered; temporary credits are not a durable free alternative.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-video",
+        "local-images"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://fal.ai/pricing"
+        ]
+      }
     },
     {
       "id": "heygen-avatar",
@@ -950,10 +1130,21 @@
         "Do not report an avatar asset as a completed video."
       ],
       "guide": "references/skills/heygen-avatar.md",
-      "cost_fa": "Depends on the account and available service credits.",
+      "cost_fa": "HeyGen API generation is paid separately from website plans.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-avatar",
+        "local-video"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained"
+        ]
+      }
     },
     {
       "id": "heygen-video",
@@ -999,10 +1190,21 @@
         "Check synchronization of Persian speech and picture."
       ],
       "guide": "references/skills/heygen-video.md",
-      "cost_fa": "Depends on the account and available service credits.",
+      "cost_fa": "HeyGen API generation is paid separately from website plans.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-avatar",
+        "local-video"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained"
+        ]
+      }
     },
     {
       "id": "music",
@@ -1048,10 +1250,23 @@
         "Review usage rights and account restrictions."
       ],
       "guide": "references/skills/music.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-music",
+        "local-audio"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform"
+        ]
+      }
     },
     {
       "id": "sound-effects",
@@ -1099,10 +1314,22 @@
         "Check that looping creates no clicks or unintended cuts."
       ],
       "guide": "references/skills/sound-effects.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-audio"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform"
+        ]
+      }
     },
     {
       "id": "hyperframes-audio",
@@ -1157,10 +1384,21 @@
         "Do not shift picture timing while adjusting audio."
       ],
       "guide": "references/skills/hyperframes-audio.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local mixing with supplied tracks is free of service fees; obtaining generated music/voice can be paid.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-audio",
+        "local-music"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-animation",
@@ -1214,10 +1452,18 @@
         "Ensure elements do not remain after their scene ends."
       ],
       "guide": "references/skills/hyperframes-animation.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-keyframes",
@@ -1273,10 +1519,18 @@
         "Compare motion in preview and render."
       ],
       "guide": "references/skills/hyperframes-keyframes.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-registry",
@@ -1338,10 +1592,18 @@
         "Match component requirements to the engine version."
       ],
       "guide": "references/skills/hyperframes-registry.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "motion-graphics",
@@ -1397,10 +1659,18 @@
         "Use motion to improve comprehension."
       ],
       "guide": "references/skills/motion-graphics.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "remotion-best-practices",
@@ -1447,10 +1717,22 @@
         "Review the engine license separately from the skill guide."
       ],
       "guide": "references/skills/remotion-best-practices.md",
-      "cost_fa": "Cost and licensing depend on usage; not verified in this review.",
+      "cost_fa": "Remotion has conditional free-license eligibility and paid company licensing; verify the actual organization and use.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The reviewed entrypoint is a router to companion guides. Check that all referenced paths are present and review the engine license before use."
+      "integration_note_fa": "The reviewed entrypoint is a router to companion guides. Check that all referenced paths are present and review the engine license before use.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://www.remotion.dev/pricing",
+          "https://www.remotion.dev/docs/license/faq",
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "manim",
@@ -1496,10 +1778,18 @@
         "Test Persian fonts and formula rendering in the actual environment."
       ],
       "guide": "references/skills/manim.md",
-      "cost_fa": "Local execution; voice services are separate.",
+      "cost_fa": "Local animation adds no media-service fee; compatible local dependencies are required.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://www.manim.community/"
+        ]
+      }
     },
     {
       "id": "general-video",
@@ -1555,10 +1845,21 @@
         "Preserve source media and existing user changes."
       ],
       "guide": "references/skills/general-video.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "embedded-captions",
@@ -1611,10 +1912,22 @@
         "Keep Persian captions readable and synchronized with speech."
       ],
       "guide": "references/skills/embedded-captions.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local supplied-transcript captions can avoid provider charges; transcription/media choices may add costs.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-transcription",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md",
+          "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-cli",
@@ -1677,10 +1990,18 @@
         "Check duration, dimensions, picture and sound against the request."
       ],
       "guide": "references/skills/hyperframes-cli.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "ffmpeg-skill",
@@ -1729,7 +2050,7 @@
         "Check cut boundaries, audio and aspect ratio."
       ],
       "guide": "references/skills/ffmpeg-skill.md",
-      "cost_fa": "No mandatory cloud service.",
+      "cost_fa": "Local processing has no service charge; hardware and the chosen build/codec licenses remain separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
       "integration_note_fa": "The canonical skill is at the repository root. The plugin subfolder references root-level scripts; installing only that subfolder is incomplete. Install the complete package or repository root with an explicit destination name.",
@@ -1755,6 +2076,15 @@
           "Other operating systems"
         ],
         "report": "references/runtime-validation.md"
+      },
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://ffmpeg.org/",
+          "https://github.com/kajisho5/ffmpeg-skill/blob/c74097e06565644f0cbfdc9482d3630df96bb28f/SKILL.md"
+        ]
       }
     },
     {
@@ -1802,10 +2132,18 @@
         "Verify that editing can continue in the target application."
       ],
       "guide": "references/skills/shotcut-mlt.md",
-      "cost_fa": "No mandatory cloud service.",
+      "cost_fa": "Local editing with the official Shotcut application; optional external assets are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://shotcut.org/"
+        ]
+      }
     },
     {
       "id": "video-editor",
@@ -1853,10 +2191,22 @@
         "Verify actual import and the resulting cuts."
       ],
       "guide": "references/skills/video-editor.md",
-      "cost_fa": "Depends on the transcription tool and destination editor.",
+      "cost_fa": "Cost depends on transcription and the target editor; a free local editor is available, but interchange compatibility must be tested.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-transcription",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://shotcut.org/",
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      }
     },
     {
       "id": "faceless-explainer",
@@ -1910,10 +2260,21 @@
         "Avoid unrelated static slides in place of explanatory visuals."
       ],
       "guide": "references/skills/faceless-explainer.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "product-launch-video",
@@ -1969,10 +2330,21 @@
         "Verify brand names and on-screen copy."
       ],
       "guide": "references/skills/product-launch-video.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "talking-head-recut",
@@ -2028,10 +2400,21 @@
         "Keep cards clear of faces and captions."
       ],
       "guide": "references/skills/talking-head-recut.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "music-to-video",
@@ -2087,10 +2470,21 @@
         "Establish music usage rights."
       ],
       "guide": "references/skills/music-to-video.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "pr-to-video",
@@ -2145,10 +2539,21 @@
         "Keep confidential repository data out of the output."
       ],
       "guide": "references/skills/pr-to-video.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "remotion-to-hyperframes",
@@ -2210,10 +2615,22 @@
         "Record remaining differences from the reference."
       ],
       "guide": "references/skills/remotion-to-hyperframes.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Remotion has conditional free-license eligibility and paid company licensing; verify the actual organization and use.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://www.remotion.dev/pricing",
+          "https://www.remotion.dev/docs/license/faq",
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "vox-explainer",
@@ -2258,10 +2675,21 @@
         "Check collage readability at a small display size."
       ],
       "guide": "references/skills/vox-explainer.md",
-      "cost_fa": "Depends on the selected media and services.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "camera-3d-captions",
@@ -2308,10 +2736,22 @@
         "Check subject masks for distracting edges."
       ],
       "guide": "references/skills/camera-3d-captions.md",
-      "cost_fa": "Depends on the selected media and services.",
+      "cost_fa": "Local supplied-transcript captions can avoid provider charges; transcription/media choices may add costs.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-transcription",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md",
+          "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/README.md"
+        ]
+      }
     },
     {
       "id": "p5-paint-animation",
@@ -2358,10 +2798,18 @@
         "Preserve connected Persian letter shapes in handwriting."
       ],
       "guide": "references/skills/p5-paint-animation.md",
-      "cost_fa": "Depends on the selected media and services.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes",
@@ -2423,10 +2871,18 @@
         "Keep old and new guide generations separate."
       ],
       "guide": "references/skills/hyperframes.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-core",
@@ -2482,10 +2938,18 @@
         "Check deterministic media behavior when seeking."
       ],
       "guide": "references/skills/hyperframes-core.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "hyperframes-studio",
@@ -2540,10 +3004,21 @@
         "Preserve manual user edits."
       ],
       "guide": "references/skills/hyperframes-studio.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Local rendering with supplied assets can avoid service fees; hosted media, cloud rendering or optional paid plans change the cost.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion",
+        "local-editing"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "slideshow",
@@ -2604,10 +3079,18 @@
         "Do not report an interactive deck as a final video."
       ],
       "guide": "references/skills/slideshow.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "The local planning/composition/rendering branch has no extra provider fee; supplied assets and agent access are separate.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "free",
+      "free_alternatives": [],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "figma",
@@ -2667,10 +3150,21 @@
         "Review the rights and safety of imported assets."
       ],
       "guide": "references/skills/figma.md",
-      "cost_fa": "Local execution; external services depend on the chosen route.",
+      "cost_fa": "Free account/export access and paid features coexist; verify the actual file and API entitlement.",
       "persian_fa": "Review right-to-left layout, fonts and line breaks where text is present.",
       "cloud_required": false,
-      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing."
+      "integration_note_fa": "The observed local copies and current upstream structure belong to different generations. Use one compatible family; for a newer version, follow that version's own entrypoint routing.",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-motion"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://www.figma.com/pricing/",
+          "https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md"
+        ]
+      }
     },
     {
       "id": "speech-to-text",
@@ -2717,10 +3211,22 @@
         "Correct the transcript before making captions."
       ],
       "guide": "references/skills/speech-to-text.md",
-      "cost_fa": "Depends on the account and usage.",
+      "cost_fa": "Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "mixed",
+      "free_alternatives": [
+        "local-transcription"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://elevenlabs.io/pricing",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform"
+        ]
+      }
     },
     {
       "id": "transcribe",
@@ -2766,10 +3272,20 @@
         "Verify that the output contains the timing required for editing."
       ],
       "guide": "references/skills/transcribe.md",
-      "cost_fa": "Depends on service usage.",
+      "cost_fa": "The hosted transcription API is metered; the open-source local Whisper route is a separate tool.",
       "persian_fa": "Where speech is present, assess Persian pronunciation and names by listening to an actual sample.",
       "cloud_required": true,
-      "integration_note_fa": ""
+      "integration_note_fa": "",
+      "usage_cost": "paid",
+      "free_alternatives": [
+        "local-transcription"
+      ],
+      "cost_evidence": {
+        "checked_at": "2026-11-14",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing"
+        ]
+      }
     }
   ],
   "workflows": {
@@ -2889,5 +3405,395 @@
       "note": "Advisory sequence; resolve legacy/current generation and optional providers before use."
     }
   },
-  "content_language": "en"
+  "content_language": "en",
+  "cost_policy_version": 1,
+  "free_routes": {
+    "local-planning": {
+      "title": "Local script and storyboard planning",
+      "kind": "skill-route",
+      "usage_cost": "free",
+      "stages": [
+        "script",
+        "storyboard"
+      ],
+      "scope": "Create a script, shot list and storyboard descriptions from supplied facts and references without purchasing generated media.",
+      "requirements": [
+        "An available text agent or manual authoring environment; its existing access cost is separate.",
+        "Source facts and user-owned reference text/images."
+      ],
+      "tradeoffs": "No extra media-service fee; does not generate finished pictures, speech or video.",
+      "skill_ids": [
+        "persian-writing",
+        "video-skill",
+        "storyboard-prompt-assistant"
+      ],
+      "guide": "references/alternatives/local-planning.md",
+      "sources": [
+        {
+          "repo": "promptmetrics/video-skill",
+          "commit": "544723f3c185ffa67d158958eb1d0fee128a1781",
+          "license": "MIT"
+        },
+        {
+          "repo": "seaartpublic/skills",
+          "commit": "a3edc17605d525b54b2a5f61a4800f2dd8dd8b30",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-images": {
+      "title": "ComfyUI local image generation",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "image",
+        "storyboard",
+        "workflow"
+      ],
+      "scope": "Generate still images locally with ComfyUI and a downloadable model such as FLUX.1-schnell.",
+      "requirements": [
+        "Compatible local hardware, a supported ComfyUI installation and enough memory/storage for the selected model.",
+        "Initial model download; the selected host may require sign-in and acceptance of download terms.",
+        "A local-only workflow using reviewed nodes and no paid API nodes."
+      ],
+      "tradeoffs": "Setup and memory demands vary by model; reference identity, image editing and text quality are not equivalent across models.",
+      "skill_ids": [],
+      "guide": "references/alternatives/local-images.md",
+      "sources": [
+        {
+          "repo": "Comfy-Org/ComfyUI",
+          "commit": "eee59185ff4f43ae2d9ad122b245619d27d9daad",
+          "license": "GPL-3.0"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-video": {
+      "title": "Wan local generated shots",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "generation",
+        "storyboard",
+        "image",
+        "workflow"
+      ],
+      "scope": "Generate actual video shots locally with the reviewed Wan2.1 family, then assemble them with the editing route.",
+      "requirements": [
+        "A compatible GPU/PyTorch environment and downloaded checkpoints.",
+        "The reference T2V-1.3B configuration documents about 8.19 GB VRAM; larger/image-conditioned models need their own check.",
+        "Time and disk space for model setup and iterative renders."
+      ],
+      "tradeoffs": "Local compute can be slow; image conditioning, identity continuity and camera control depend on the chosen checkpoint. This is not an API-compatible replacement.",
+      "skill_ids": [
+        "ffmpeg-skill",
+        "shotcut-mlt"
+      ],
+      "guide": "references/alternatives/local-video.md",
+      "sources": [
+        {
+          "repo": "Wan-Video/Wan2.1",
+          "commit": "9737cba9c1c3c4d04b33fcad41c111989865d315",
+          "license": "Apache-2.0"
+        },
+        {
+          "repo": "kajisho5/ffmpeg-skill",
+          "commit": "c74097e06565644f0cbfdc9482d3630df96bb28f",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-speech": {
+      "title": "Piper or recorded narration",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "voice",
+        "workflow"
+      ],
+      "scope": "Create local narration with Piper and a suitable voice, or record the user's own voice when a suitable model is unavailable.",
+      "requirements": [
+        "A supported Piper environment and a downloaded voice/configuration pair, or a microphone and local audio recorder.",
+        "Check the exact voice MODEL_CARD and training lineage; engine licensing does not establish voice rights.",
+        "Select a voice for the actual language and listen to a sample before committing to a long recording."
+      ],
+      "tradeoffs": "Voice expressiveness and language quality vary. This route does not promise voice cloning; recording requires human effort.",
+      "skill_ids": [],
+      "guide": "references/alternatives/local-speech.md",
+      "sources": [
+        {
+          "repo": "OHF-Voice/piper1-gpl",
+          "commit": "6565650f47648de2fb053f622544e46e32c9d0e7",
+          "license": "GPL-3.0"
+        },
+        {
+          "repo": "Audacity/audacity",
+          "commit": "20f2d58974013473d1eb040d6f91c160a2138319",
+          "license": "GPL-3.0; component exceptions documented upstream"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-transcription": {
+      "title": "Whisper local transcription",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "captions",
+        "voice",
+        "editing",
+        "script",
+        "specialty"
+      ],
+      "scope": "Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository.",
+      "requirements": [
+        "A compatible isolated Python/PyTorch environment, native FFmpeg and downloaded model weights.",
+        "CPU operation is possible; memory and speed depend on model size and hardware.",
+        "Use a multilingual model for Persian, not an English-only .en checkpoint."
+      ],
+      "tradeoffs": "Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.",
+      "skill_ids": [
+        "ffmpeg-skill"
+      ],
+      "guide": "references/alternatives/local-transcription.md",
+      "sources": [
+        {
+          "repo": "openai/whisper",
+          "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-avatar": {
+      "title": "SadTalker local talking portrait",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "generation",
+        "voice"
+      ],
+      "scope": "Animate an authorized portrait using a supplied narration track with SadTalker.",
+      "requirements": [
+        "Portrait, narration and reviewed model weights.",
+        "An isolated environment compatible with the older upstream dependencies; check current OS/GPU feasibility before selecting it.",
+        "Review third-party model/enhancer terms separately from the main code license."
+      ],
+      "tradeoffs": "An older talking-portrait pipeline, not a full-body studio avatar or multilingual translation service. Visual quality and modern-platform setup are unverified here.",
+      "skill_ids": [
+        "ffmpeg-skill"
+      ],
+      "guide": "references/alternatives/local-avatar.md",
+      "sources": [
+        {
+          "repo": "OpenTalker/SadTalker",
+          "commit": "cd4c0465ae0b54a6f85af57f5c65fec9fe23e7f8",
+          "license": "Apache-2.0 with third-party exceptions"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-music": {
+      "title": "ACE-Step local music",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "audio",
+        "workflow"
+      ],
+      "scope": "Generate music locally with ACE-Step 1.5 and an appropriate downloaded model.",
+      "requirements": [
+        "A supported Python environment, model storage and hardware selected from the upstream model table.",
+        "GPU is recommended; small and XL configurations have materially different memory requirements.",
+        "Inspect the selected model/LoRA terms and rights in supplied lyrics or reference audio."
+      ],
+      "tradeoffs": "Model setup and generation time vary; local output is not guaranteed to match a hosted music service's style or vocals.",
+      "skill_ids": [
+        "ffmpeg-skill"
+      ],
+      "guide": "references/alternatives/local-music.md",
+      "sources": [
+        {
+          "repo": "ace-step/ACE-Step-1.5",
+          "commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-audio": {
+      "title": "Audacity recording, effects and mixing",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "audio",
+        "voice",
+        "workflow"
+      ],
+      "scope": "Record narration or original sound effects, synthesize basic tones/noise, and edit/mix local audio in Audacity.",
+      "requirements": [
+        "The official local Audacity application; microphone only when recording.",
+        "Supplied or self-recorded audio with appropriate usage rights."
+      ],
+      "tradeoffs": "Manual recording and sound design replace prompt-based effects generation; this is not equivalent to a text-to-sound API.",
+      "skill_ids": [],
+      "guide": "references/alternatives/local-audio.md",
+      "sources": [
+        {
+          "repo": "Audacity/audacity",
+          "commit": "20f2d58974013473d1eb040d6f91c160a2138319",
+          "license": "GPL-3.0; component exceptions documented upstream"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-separation": {
+      "title": "Ultimate Vocal Remover local separation",
+      "kind": "runtime-route",
+      "usage_cost": "free",
+      "stages": [
+        "voice",
+        "audio"
+      ],
+      "scope": "Separate vocals and accompaniment locally using Ultimate Vocal Remover and a suitable separation model.",
+      "requirements": [
+        "Supported UVR installation, model files and sufficient memory.",
+        "CPU/GPU feasibility depends on the selected model; inspect official device requirements.",
+        "Input recording rights and applicable model terms."
+      ],
+      "tradeoffs": "Music-source separation differs from speech denoising; test the real noise/music condition and expect artifacts.",
+      "skill_ids": [],
+      "guide": "references/alternatives/local-separation.md",
+      "sources": [
+        {
+          "repo": "Anjok07/ultimatevocalremovergui",
+          "commit": "a5f88453bfb2b38b05a965bcf67727243e0cbf19",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-dubbing": {
+      "title": "Local transcription, translation and new narration",
+      "kind": "composed-route",
+      "usage_cost": "free",
+      "stages": [
+        "voice",
+        "generation"
+      ],
+      "scope": "Combine local transcription, reviewed translation, recorded/Piper narration and local editing to make a dubbed version.",
+      "requirements": [
+        "The local-transcription, local-speech and local-editing routes or already installed equivalents.",
+        "A capable available text agent or human translator; its access cost is separate.",
+        "Language/voice rights and time for timing correction."
+      ],
+      "tradeoffs": "More manual work; does not promise cloned voices, automatic lip synchronization or identical speaker identity.",
+      "skill_ids": [
+        "ffmpeg-skill",
+        "persian-writing"
+      ],
+      "guide": "references/alternatives/local-dubbing.md",
+      "sources": [
+        {
+          "repo": "openai/whisper",
+          "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+          "license": "MIT"
+        },
+        {
+          "repo": "OHF-Voice/piper1-gpl",
+          "commit": "6565650f47648de2fb053f622544e46e32c9d0e7",
+          "license": "GPL-3.0"
+        },
+        {
+          "repo": "kajisho5/ffmpeg-skill",
+          "commit": "c74097e06565644f0cbfdc9482d3630df96bb28f",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-editing": {
+      "title": "FFmpeg and Shotcut local editing",
+      "kind": "skill-route",
+      "usage_cost": "free",
+      "stages": [
+        "editing",
+        "delivery",
+        "captions",
+        "workflow",
+        "specialty"
+      ],
+      "scope": "Trim, combine, encode, mix and add ordinary captions locally, with an editable Shotcut timeline when needed.",
+      "requirements": [
+        "Native FFmpeg/ffprobe; Shotcut only for the editable-timeline branch.",
+        "Actual source media and supplied/corrected timed captions.",
+        "Suitable fonts and subtitle filters for Persian output."
+      ],
+      "tradeoffs": "Ordinary captions and editing do not reproduce every depth-aware/VFX caption treatment or proprietary-editor interchange format.",
+      "skill_ids": [
+        "ffmpeg-skill",
+        "shotcut-mlt"
+      ],
+      "guide": "references/alternatives/local-editing.md",
+      "sources": [
+        {
+          "repo": "kajisho5/ffmpeg-skill",
+          "commit": "c74097e06565644f0cbfdc9482d3630df96bb28f",
+          "license": "MIT"
+        },
+        {
+          "repo": "cmmo/shotcut-mlt-skill",
+          "commit": "7c55329634d0d4ce263777b39154e7366c7de266",
+          "license": "MIT"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    },
+    "local-motion": {
+      "title": "HyperFrames local motion and supplied assets",
+      "kind": "skill-route",
+      "usage_cost": "free",
+      "stages": [
+        "animation",
+        "coordination",
+        "presentation",
+        "image",
+        "workflow",
+        "specialty"
+      ],
+      "scope": "Render HTML motion, presentations and explainers locally using supplied assets or separately selected free media routes.",
+      "requirements": [
+        "A compatible HyperFrames skill family, Node/browser renderer and native media requirements.",
+        "Local owned/licensed images, audio and design exports, or explicit free generation choices."
+      ],
+      "tradeoffs": "Local rendering has no per-render fee; optional hosted media/cloud compute are separate. This does not silently migrate an existing Remotion project or replace private Figma access.",
+      "skill_ids": [
+        "hyperframes",
+        "hyperframes-cli"
+      ],
+      "guide": "references/alternatives/local-motion.md",
+      "sources": [
+        {
+          "repo": "heygen-com/hyperframes",
+          "commit": "fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee",
+          "license": "Apache-2.0"
+        }
+      ],
+      "checked_at": "2026-11-14",
+      "runtime_verified": false
+    }
+  }
 }

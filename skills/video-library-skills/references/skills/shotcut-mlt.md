@@ -33,7 +33,11 @@ Close the project in the editor before external modifications, then recheck medi
 - Required: Shotcut; Compatible MLT runtime.
 - Conditional: melt for headless rendering.
 
-**Cost:** No mandatory cloud service.
+**Usage cost:** Free. Local editing with the official Shotcut application; optional external assets are separate.
+
+Cost evidence checked 2026-11-14: [Source 1](https://shotcut.org/).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

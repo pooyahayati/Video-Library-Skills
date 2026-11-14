@@ -32,7 +32,17 @@ Verify model access and Persian quality with the actual account and an authorize
 
 - Required: Internet; ElevenLabs account and ELEVENLABS_API_KEY; Runtime required by the selected skill.
 
-**Cost:** Depends on the account and usage.
+**Usage cost:** Mixed. Limited free product access and paid usage coexist. Verify the selected API, quota and commercial rights; a free website account is not proof of a free API call.
+
+Cost evidence checked 2026-11-14: [Source 1](https://elevenlabs.io/pricing), [Source 2](https://elevenlabs.io/pricing/api), [Source 3](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Whisper local transcription](../alternatives/local-transcription.md): Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

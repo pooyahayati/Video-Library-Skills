@@ -15,6 +15,8 @@ LABELS = {
 }
 START = '<!-- catalog:start -->'
 END = '<!-- catalog:end -->'
+FREE_START = '<!-- free-routes:start -->'
+FREE_END = '<!-- free-routes:end -->'
 
 
 def cell(value):
@@ -26,7 +28,8 @@ def render(root, readme=None):
     profiles = json.loads((root / 'runtimes.json').read_text(encoding='utf-8'))['profiles']
     index = ['# Child Skill Catalog', '',
              'Each entry has a user guide and an agent handoff. Source review does not establish successful media execution.', '',
-             '| Skill | Stage | Source status | Guide |', '|---|---|---|---|']
+             'Usage cost describes the selected route, not the cost of downloading a guide. See [cost definitions and choices](costs.md).', '',
+             '| Skill | Stage | Usage cost | Source status | Guide |', '|---|---|---|---|---|']
     for entry in catalog['entries']:
         source = entry['source']
         lines = ['# ' + entry['title_fa'], '', 'Skill ID: `' + entry['id'] + '`', '',
@@ -45,7 +48,16 @@ def render(root, readme=None):
             if profile['optional']:
                 lines += ['- Conditional: ' + '; '.join(profile['optional']) + '.']
             lines += ['']
-        lines += ['**Cost:** ' + entry['cost_fa'], '',
+        lines += ['**Usage cost:** ' + entry['usage_cost'].title() + '. ' + entry['cost_fa'], '',
+                  'Cost evidence checked ' + entry['cost_evidence']['checked_at'] + ': ' + ', '.join('[Source ' + str(i) + '](' + url + ')' for i, url in enumerate(entry['cost_evidence']['sources'], 1)) + '.', '',
+                  'See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.', '']
+        if entry['free_alternatives']:
+            lines += ['**Free alternatives to compare:**', '']
+            for identity in entry['free_alternatives']:
+                option = catalog['free_routes'][identity]
+                lines += ['- [' + option['title'] + '](../' + option['guide'].removeprefix('references/') + '): ' + option['scope'] + ' ' + option['tradeoffs']]
+            lines += ['', 'Offer a meaningful choice before paid execution; do not silently change the requested engine or output.', '']
+        lines += [
                   'Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.', '',
                   '## Installation and startup', '', 'Run these commands from the mother skill directory:', '', '```powershell',
                   'python scripts/library.py audit', 'python scripts/library.py install-plan ' + entry['id'], '```', '',
@@ -91,19 +103,26 @@ def render(root, readme=None):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
         guide = entry['guide'].removeprefix('references/')
-        index.append('| `' + entry['id'] + '` | ' + cell(entry['stage_fa']) + ' | ' + LABELS[entry['status']] + ' | [Guide](' + guide + ') |')
+        index.append('| `' + entry['id'] + '` | ' + cell(entry['stage_fa']) + ' | ' + entry['usage_cost'].title() + ' | ' + LABELS[entry['status']] + ' | [Guide](' + guide + ') |')
     (root / 'references/catalog.md').write_text('\n'.join(index) + '\n', encoding='utf-8', newline='\n')
     if readme is not None:
         body = readme.read_text(encoding='utf-8')
         if body.count(START) != 1 or body.count(END) != 1 or body.index(START) >= body.index(END):
             raise ValueError('README must have one ordered catalog marker pair')
         prefix = root.resolve().relative_to(readme.parent.resolve()).as_posix()
-        table = ['| Skill and guide | Stage | Purpose | Source status |', '|---|---|---|---|']
+        table = ['| Skill and guide | Stage | Purpose | Usage cost | Source status |', '|---|---|---|---|---|']
         for entry in catalog['entries']:
-            table.append('| [' + entry['id'] + '](' + prefix + '/' + entry['guide'] + ') | ' + cell(entry['stage_fa']) + ' | ' + cell(entry['purpose_fa']) + ' | `' + entry['status'] + '` |')
+            table.append('| [' + entry['id'] + '](' + prefix + '/' + entry['guide'] + ') | ' + cell(entry['stage_fa']) + ' | ' + cell(entry['purpose_fa']) + ' | ' + entry['usage_cost'].title() + ' | `' + entry['status'] + '` |')
         before, remainder = body.split(START)
         _, after = remainder.split(END)
-        readme.write_text(before + START + '\n\n' + '\n'.join(table) + '\n\n' + END + after, encoding='utf-8', newline='\n')
+        body = before + START + '\n\n' + '\n'.join(table) + '\n\n' + END + after
+        if body.count(FREE_START) != 1 or body.count(FREE_END) != 1 or body.index(FREE_START) >= body.index(FREE_END):
+            raise ValueError('README must have one ordered free-route marker pair')
+        table = ['| Free route and guide | Covers | Requirements and tradeoffs |', '|---|---|---|']
+        for option in catalog['free_routes'].values():
+            table.append('| [' + option['title'] + '](' + prefix + '/' + option['guide'] + ') | ' + cell(option['scope']) + ' | ' + cell(option['tradeoffs']) + ' |')
+        before, remainder = body.split(FREE_START); _, after = remainder.split(FREE_END)
+        readme.write_text(before + FREE_START + '\n\n' + '\n'.join(table) + '\n\n' + FREE_END + after, encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

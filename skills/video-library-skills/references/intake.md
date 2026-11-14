@@ -14,6 +14,8 @@ A submission may be a repository URL, local directory, guide or archive. Inspect
 
 Use an existing `catalog.json` entry as a structural example, replacing its identity, descriptions, hashes, provenance and guide with evidence for the new skill. Required fields are defined by `validate_entry` in the CLI. Schema 1 retains legacy `*_fa` keys; write their display values in English. Keep the candidate in a separate file until review completes.
 
+For the current cost policy, add `usage_cost` (`free`, `paid` or `mixed`), dated `cost_evidence.sources` links and `free_alternatives` route IDs. Paid/Mixed entries need a real free alternative for their stage. Inspect hardware, model/asset rights and capability differences; a trial or unrelated tool is not equivalent coverage. Add a reviewed route and complete guide to `free_routes` when needed. See [cost policy](costs.md). Runtime repositories remain recipes, not fabricated upstream skills.
+
 The integration guide must be inside the mother skill tree with a confined relative path, for example:
 
 ```text

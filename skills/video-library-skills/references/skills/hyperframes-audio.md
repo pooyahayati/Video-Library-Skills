@@ -33,7 +33,18 @@ Keep plugin, CLI and skill generations compatible. Do not combine an older guide
 - Required: Exact HyperFrames CLI from the installed skill or plugin manifest; Node.js version compatible with that CLI; Renderer/browser required by that release.
 - Conditional: Local model downloads; Provider credentials for selected media; Fonts and codec-specific tools.
 
-**Cost:** Local execution; external services depend on the chosen route.
+**Usage cost:** Mixed. Local mixing with supplied tracks is free of service fees; obtaining generated music/voice can be paid.
+
+Cost evidence checked 2026-11-14: [Source 1](https://github.com/heygen-com/hyperframes/blob/fe8d93056cbec121367fc6cfd2dbcab0bc7f17ee/README.md).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Audacity recording, effects and mixing](../alternatives/local-audio.md): Record narration or original sound effects, synthesize basic tones/noise, and edit/mix local audio in Audacity. Manual recording and sound design replace prompt-based effects generation; this is not equivalent to a text-to-sound API.
+- [ACE-Step local music](../alternatives/local-music.md): Generate music locally with ACE-Step 1.5 and an appropriate downloaded model. Model setup and generation time vary; local output is not guaranteed to match a hosted music service's style or vocals.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

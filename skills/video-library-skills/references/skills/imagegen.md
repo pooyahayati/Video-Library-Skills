@@ -33,7 +33,17 @@ A guide does not establish access to an image-generation tool.
 - Required: Image generation/editing tool.
 - Conditional: Provider account when using a remote API.
 
-**Cost:** Depends on the selected tool and account.
+**Usage cost:** Mixed. Cost depends on the selected image tool/account; host quota and metered generation differ. Local image generation is a separate alternative.
+
+Cost evidence checked 2026-11-14: [Source 1](https://developers.openai.com/api/docs/pricing), [Source 2](https://huggingface.co/black-forest-labs/FLUX.1-schnell).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [ComfyUI local image generation](../alternatives/local-images.md): Generate still images locally with ComfyUI and a downloadable model such as FLUX.1-schnell. Setup and memory demands vary by model; reference identity, image editing and text quality are not equivalent across models.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

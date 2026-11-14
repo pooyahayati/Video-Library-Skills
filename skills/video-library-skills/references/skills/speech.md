@@ -32,7 +32,17 @@ Credentials and usage costs apply to the service route. Transcription differs fr
 
 - Required: Internet; OPENAI_API_KEY; Pinned Python packages required by the chosen skill.
 
-**Cost:** Depends on service usage.
+**Usage cost:** Paid. The selected speech API is metered; account credits do not make it an unlimited free local engine.
+
+Cost evidence checked 2026-11-14: [Source 1](https://developers.openai.com/api/docs/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Piper or recorded narration](../alternatives/local-speech.md): Create local narration with Piper and a suitable voice, or record the user's own voice when a suitable model is unavailable. Voice expressiveness and language quality vary. This route does not promise voice cloning; recording requires human effort.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

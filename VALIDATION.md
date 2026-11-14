@@ -1,5 +1,13 @@
 # Validation Evidence and Limits
 
+## Version 0.4.0
+
+On 2026-11-14, all 37 behavioral tests passed on Windows/Python 3.13. New checks cover free-budget exclusion of hosted and conditional-cost routes, independent offline constraints, scoped alternative lookup, legacy unreviewed costs, rejected missing/wrong-stage free coverage, and refusal of an uncovered paid candidate without catalog changes.
+
+All 50 entries now have dated cost classification: 16 Free, 10 Paid and 24 Mixed. Each Paid/Mixed entry references at least one documented free route covering its stage. The 12 new routes use reviewed repository revisions and explain actual hardware/model/license and capability differences. Official pricing and provider documentation were inspected; no exact dollar-price promise is embedded in the catalog.
+
+These are source/documentation reviews, not new model execution evidence. No new runtime, model weights, paid account, upload or media job was installed or executed. The prior FFmpeg result remains revision-bound to its previously tested operations; it does not certify the new composed routes. Read [Costs and free production routes](skills/video-library-skills/references/costs.md).
+
 ## Version 0.3.0
 
 The practical evaluation on 2026-11-14 used Windows, Python 3.13.14 and native FFmpeg/ffprobe 9.0.1. Completed checks:

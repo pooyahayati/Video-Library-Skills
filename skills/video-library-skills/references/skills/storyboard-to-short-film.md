@@ -33,7 +33,18 @@ Inspect model inputs, current pricing and the cost ceiling before submission. Ke
 - Required: genmedia CLI or supported fal connector; Internet; Provider account and credit.
 - Conditional: FAL_KEY through provider-supported secret configuration.
 
-**Cost:** Provider credits are required for generation; text planning may not incur generation cost.
+**Usage cost:** Paid. The selected hosted-generation route is metered; temporary credits are not a durable free alternative.
+
+Cost evidence checked 2026-11-14: [Source 1](https://fal.ai/pricing).
+
+See [cost definitions](../costs.md). Agent access, hardware, electricity and model/asset rights are separate.
+
+**Free alternatives to compare:**
+
+- [Wan local generated shots](../alternatives/local-video.md): Generate actual video shots locally with the reviewed Wan2.1 family, then assemble them with the editing route. Local compute can be slow; image conditioning, identity continuity and camera control depend on the chosen checkpoint. This is not an API-compatible replacement.
+- [ComfyUI local image generation](../alternatives/local-images.md): Generate still images locally with ComfyUI and a downloadable model such as FLUX.1-schnell. Setup and memory demands vary by model; reference identity, image editing and text quality are not equivalent across models.
+
+Offer a meaningful choice before paid execution; do not silently change the requested engine or output.
 
 Check actual tool, account and model access. Keep credentials out of prompts, guides and resource locks.
 

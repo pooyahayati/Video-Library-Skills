@@ -14,21 +14,19 @@ Maintain a portable mother skill that selects existing video skills from brief t
 - Validate paths and source identities, bind admission to exact candidate/guide/source bytes, and preserve a backup before a catalog write. Use one catalog writer at a time.
 - Engine-native lockfiles remain responsible for engine dependencies. No blanket engine, Next.js or provider installation is implied.
 
-## Current change: 0.3.0
+## Current change: 0.4.0
 
-Deeply evaluate the skill in the execution environment, correct reproduced diagnostic failures, and make user needs discovery the first stage. Identify the goal and requirements, ask useful questions only when needed, propose the video structure, and give the user a very brief headed-bullet production route. Keep all product instructions in English and preserve the requested display name and author/MIT footer.
+Add an English usage-cost column to the child-skill table and provide meaningful free choices for paid stages. Keep the user in control of cost and capability tradeoffs while preserving the requested engine and deliverable.
 
 Acceptance and execution plan:
 
-1. Reproduce missing-runtime, malformed-data, pending-candidate and incomplete-inventory failures before correcting them. Keep useful evidence and actionable error states.
-2. Add needs discovery, proposed structure, concise route reporting and diagnostic/recovery instructions. Exercise realistic ambiguous, planning-only and engine-constrained requests with independent forward testing.
-3. Run a bounded local media workflow using a complete, pinned child package staged outside discovery roots. Test a successful output and intentional media/input failures; preserve source files and record exact scope.
-4. Run relevant regressions, validate metadata and links, regenerate guides and check an extracted installable package. Scan final source and extracted delivery with native Trivy.
-5. Publish the new version, verify CI/assets and update the installed mother skill with a checked backup outside discovery roots.
+1. Inspect all 50 cost descriptions and authoritative current provider/runtime sources; distinguish guide availability from actual API, engine and model costs.
+2. Classify every entry Free/Paid/Mixed with dated sources. Add complete integration guides and immutable reference revisions for useful free alternatives; identify runtimes and composed recipes honestly.
+3. Expose choices through the README, generated child guides and CLI. Free-only selection must not silently select paid/mixed routes, change engines, hide missing hardware or claim a weaker artifact is equivalent.
+4. Preserve existing catalog/lock behavior. Require future Paid/Mixed intake to include a meaningful free option; reject incomplete coverage without modifying protected catalog state.
+5. Verify cost selection/coverage, representative independent conversations, regenerated tables, links and extracted packaging. Scan final source and artifact with native Trivy, then publish and update the installed mother skill with a checked backup.
 
-The change adds no dependency or provider and does not execute candidate content. It uses existing child media tooling instead of duplicating a renderer or media validator. The mother CLI still runs only fixed diagnostic commands with argument arrays and timeouts. Explicit failure exit codes and stricter malformed-data rejection are intentional behavior changes, documented in diagnostics and the changelog. Catalog schema 1 and existing resource locks remain supported.
-
-Regression coverage follows reproduced defects; previous admission-preservation checks remain. The seed test's old assertion that all children are unverified is reconciled with the actual FFmpeg execution: require exactly that entry to have revision-bound scope and explicit untested limitations. This is a data-evidence update, not a reduction in runtime verification requirements. No paid service or persistent child installation is authorized by this evaluation.
+The catalog inspection limitation in the router was addressed by extracting and inspecting every entry's purpose, stage, profiles, source and cost fields, plus the complete affected validator/router/generator code. This adds local metadata and advisory selection, not provider calls or a new payment/remote-execution boundary. No runtime dependency or model is installed. Existing child source pins and execution evidence remain unchanged; alternative repositories are reviewed reference pins, not fabricated upstream agent skills. Tests follow the new budget/coverage behavior; no duplicate media render is needed for this catalog/instruction change.
 
 ## Engineering evidence
 

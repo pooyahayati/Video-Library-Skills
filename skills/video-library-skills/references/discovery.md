@@ -18,6 +18,8 @@ Keep confirmed facts, file observations, proposals and unresolved questions dist
 
 Do not make every field mandatory for every task. Do not ask users to choose libraries they do not understand. Explain a practical recommendation and its relevant tradeoff.
 
+For a cost-bearing step, reuse the budget preference or offer a concise free-versus-paid choice when it affects the result. Check hardware before presenting local GPU generation as feasible. Include the cost branch in the route report; a free plan's quota and rights may differ from the API. See [costs and alternatives](costs.md).
+
 ## Ask adaptive questions
 
 For a vague business-video request, start with the desired viewer action and audience, then ask what the business offers or what material is available. Offer 2-3 practical choices, such as a short product introduction, a how-to demonstration or a customer story. Use the answer to narrow the next question.

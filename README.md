@@ -2,9 +2,45 @@
 
 An AI video skill library that selects and coordinates existing skills from script and storyboard through media generation, editing, captions and final delivery. It recommends the skills and prerequisites appropriate to the request, tracks exact versions, and reviews new submissions before adding them.
 
-**Version:** 0.3.0 · **Skill ID:** `video-library-skills` · **License:** MIT
+**Version:** 0.4.0 · **Skill ID:** `video-library-skills` · **License:** MIT
 
 The library includes **50 child-skill guides**, **13 suggested workflows** and **15 conditional runtime profiles**. Each guide covers users and AI agents: purpose, inputs, outputs, requirements, example prompts, workflow, handoffs, quality checks, troubleshooting and source evidence. The child skills themselves are installed separately when needed.
+
+## Usage costs and free choices
+
+The skill table labels each route **Free**, **Paid** or **Mixed**. Free means no extra software/provider usage fee for the documented local or supplied-input route; agent access, hardware, electricity and rented compute are separate. Paid means the described execution route requires paid usage or licensing. Mixed means the provider, quota, optional services or license eligibility determines the cost. Downloading a public skill is not proof that its service is free.
+
+Every Paid or Mixed entry links to at least one documented free alternative in its guide. Before paid work, the agent compares the relevant paid and free routes, explains setup/quality differences, and reuses the user's existing budget choice. It does not silently switch engines or reduce the requested capability. See [Cost policy and sources](skills/video-library-skills/references/costs.md).
+
+The following **12 free routes** use existing child skills or real upstream runtime repositories. They are distinct from the 50 child skills; runtime repositories are not presented as installable agent skills. Their guides include inputs, setup/version checks, workflow, acceptance and limitations. These added integrations are source-reviewed, not runtime-tested.
+
+<!-- free-routes:start -->
+
+| Free route and guide | Covers | Requirements and tradeoffs |
+|---|---|---|
+| [Local script and storyboard planning](skills/video-library-skills/references/alternatives/local-planning.md) | Create a script, shot list and storyboard descriptions from supplied facts and references without purchasing generated media. | No extra media-service fee; does not generate finished pictures, speech or video. |
+| [ComfyUI local image generation](skills/video-library-skills/references/alternatives/local-images.md) | Generate still images locally with ComfyUI and a downloadable model such as FLUX.1-schnell. | Setup and memory demands vary by model; reference identity, image editing and text quality are not equivalent across models. |
+| [Wan local generated shots](skills/video-library-skills/references/alternatives/local-video.md) | Generate actual video shots locally with the reviewed Wan2.1 family, then assemble them with the editing route. | Local compute can be slow; image conditioning, identity continuity and camera control depend on the chosen checkpoint. This is not an API-compatible replacement. |
+| [Piper or recorded narration](skills/video-library-skills/references/alternatives/local-speech.md) | Create local narration with Piper and a suitable voice, or record the user's own voice when a suitable model is unavailable. | Voice expressiveness and language quality vary. This route does not promise voice cloning; recording requires human effort. |
+| [Whisper local transcription](skills/video-library-skills/references/alternatives/local-transcription.md) | Transcribe local audio and prepare timed subtitle text with the open-source Whisper repository. | Transcripts and timings need correction; speaker diarization is not supplied by the basic Whisper route. |
+| [SadTalker local talking portrait](skills/video-library-skills/references/alternatives/local-avatar.md) | Animate an authorized portrait using a supplied narration track with SadTalker. | An older talking-portrait pipeline, not a full-body studio avatar or multilingual translation service. Visual quality and modern-platform setup are unverified here. |
+| [ACE-Step local music](skills/video-library-skills/references/alternatives/local-music.md) | Generate music locally with ACE-Step 1.5 and an appropriate downloaded model. | Model setup and generation time vary; local output is not guaranteed to match a hosted music service's style or vocals. |
+| [Audacity recording, effects and mixing](skills/video-library-skills/references/alternatives/local-audio.md) | Record narration or original sound effects, synthesize basic tones/noise, and edit/mix local audio in Audacity. | Manual recording and sound design replace prompt-based effects generation; this is not equivalent to a text-to-sound API. |
+| [Ultimate Vocal Remover local separation](skills/video-library-skills/references/alternatives/local-separation.md) | Separate vocals and accompaniment locally using Ultimate Vocal Remover and a suitable separation model. | Music-source separation differs from speech denoising; test the real noise/music condition and expect artifacts. |
+| [Local transcription, translation and new narration](skills/video-library-skills/references/alternatives/local-dubbing.md) | Combine local transcription, reviewed translation, recorded/Piper narration and local editing to make a dubbed version. | More manual work; does not promise cloned voices, automatic lip synchronization or identical speaker identity. |
+| [FFmpeg and Shotcut local editing](skills/video-library-skills/references/alternatives/local-editing.md) | Trim, combine, encode, mix and add ordinary captions locally, with an editable Shotcut timeline when needed. | Ordinary captions and editing do not reproduce every depth-aware/VFX caption treatment or proprietary-editor interchange format. |
+| [HyperFrames local motion and supplied assets](skills/video-library-skills/references/alternatives/local-motion.md) | Render HTML motion, presentations and explainers locally using supplied assets or separately selected free media routes. | Local rendering has no per-render fee; optional hosted media/cloud compute are separate. This does not silently migrate an existing Remotion project or replace private Figma access. |
+
+<!-- free-routes:end -->
+
+From the installed mother skill directory, inspect a free-only plan or one skill's alternatives:
+
+```powershell
+python scripts/library.py route --workflow generative-film --budget free
+python scripts/library.py alternatives --skill heygen-avatar
+```
+
+The output explains choices and requirements; it does not install a model or submit a generation job.
 
 ## Install
 
@@ -32,6 +68,7 @@ Available inputs: [script, footage, audio, references, or local file paths]
 Target output: [duration, aspect ratio, resolution, language, and file format]
 Existing project or preferred engine: [if any]
 Constraints: [budget, local-only processing, deadline, or other requirements]
+Cost preference: [free local route, paid convenience, or compare both]
 
 First clarify my goal and needs. Ask only missing questions that change the
 result, and propose a video structure grounded in my inputs. Give a very short
@@ -40,6 +77,9 @@ route, requirements/blockers, and next step. Label assumptions and tentative
 timing. Choose the smallest suitable workflow. Check actual installations,
 version conflicts and required runtimes. Recommend installation only for missing
 skills or dependencies needed by this task. Preserve my chosen engine and files.
+For paid or mixed-cost steps, show a relevant free alternative and its hardware,
+quality and license conditions. Reuse my budget choice; do not submit a paid job
+or silently reduce the requested capability to make the plan appear free.
 Continue from the next ready stage within my instructions and report the actual
 output, checks performed, versions used and any remaining limitations.
 ```
@@ -82,58 +122,58 @@ All 50 starting entries are listed below. Click a name for its complete guide. `
 
 <!-- catalog:start -->
 
-| Skill and guide | Stage | Purpose | Source status |
-|---|---|---|---|
-| [persian-writing](skills/video-library-skills/references/skills/persian-writing.md) | Idea and script | Write and edit Persian narration and on-screen text. | `source-reviewed` |
-| [hyperframes-creative](skills/video-library-skills/references/skills/hyperframes-creative.md) | Idea and script | Define narrative, pacing, visual style and composition. | `local-reference` |
-| [reels-scripting](skills/video-library-skills/references/skills/reels-scripting.md) | Idea and script | Analyze a reference Reel and write a script in the user's voice. | `local-reference` |
-| [video-skill](skills/video-library-skills/references/skills/video-skill.md) | Idea and script | Write narration, storyboards and educational design specifications. | `source-reviewed` |
-| [storyboard-prompt-assistant](skills/video-library-skills/references/skills/storyboard-prompt-assistant.md) | Storyboard | Turn ideas and scripts into shots and generation prompts. | `source-reviewed` |
-| [imagegen](skills/video-library-skills/references/skills/imagegen.md) | Image creation | Create images, backgrounds and transparent assets, or edit existing images. | `source-reviewed` |
-| [character-sheet-skill](skills/video-library-skills/references/skills/character-sheet-skill.md) | Image creation | Build a consistent reference of a real person across views and poses. | `local-reference` |
-| [character-design](skills/video-library-skills/references/skills/character-design.md) | Image creation | Design characters and manage identity references and outfit changes. | `source-reviewed` |
-| [cinematography](skills/video-library-skills/references/skills/cinematography.md) | Image creation | Specify framing, lighting, lenses, color and camera movement. | `source-reviewed` |
-| [media-use](skills/video-library-skills/references/skills/media-use.md) | Voice and narration | Acquire and manage images, voiceover, music, effects and other assets. | `source-reviewed` |
-| [text-to-speech](skills/video-library-skills/references/skills/text-to-speech.md) | Voice and narration | Generate narration from text with voice and delivery choices. | `source-reviewed` |
-| [speech](skills/video-library-skills/references/skills/speech.md) | Voice and narration | Generate single-file or batch narration using available preset voices. | `source-reviewed` |
-| [voice-isolator](skills/video-library-skills/references/skills/voice-isolator.md) | Voice and narration | Reduce background noise and isolate speech. | `source-reviewed` |
-| [dubbing](skills/video-library-skills/references/skills/dubbing.md) | Voice and narration | Dub audio or video while preserving speaker characteristics. | `source-reviewed` |
-| [genmedia](skills/video-library-skills/references/skills/genmedia.md) | Video generation | Discover models, inspect inputs and pricing, submit jobs and retrieve results. | `source-reviewed` |
-| [storytelling](skills/video-library-skills/references/skills/storytelling.md) | Storyboard | Plan shot sequences and continuity of characters, setting and story. | `source-reviewed` |
-| [storyboard-to-short-film](skills/video-library-skills/references/skills/storyboard-to-short-film.md) | Video generation | Generate shots, review continuity and assemble picture and sound. | `source-reviewed` |
-| [heygen-avatar](skills/video-library-skills/references/skills/heygen-avatar.md) | Video generation | Create a reusable visual and voice identity for a virtual presenter. | `source-reviewed` |
-| [heygen-video](skills/video-library-skills/references/skills/heygen-video.md) | Video generation | Produce presenter-led tutorials, product introductions and other videos. | `source-reviewed` |
-| [music](skills/video-library-skills/references/skills/music.md) | Music and sound design | Generate instrumental or vocal music with a planned musical structure. | `source-reviewed` |
-| [sound-effects](skills/video-library-skills/references/skills/sound-effects.md) | Music and sound design | Generate sound effects from text descriptions. | `source-reviewed` |
-| [hyperframes-audio](skills/video-library-skills/references/skills/hyperframes-audio.md) | Music and sound design | Adjust gain, fades, ducking and layered audio. | `local-reference` |
-| [hyperframes-animation](skills/video-library-skills/references/skills/hyperframes-animation.md) | Animation | Animate elements, entrances, exits and scene transitions. | `local-reference` |
-| [hyperframes-keyframes](skills/video-library-skills/references/skills/hyperframes-keyframes.md) | Animation | Control zooms, camera moves, motion paths and precise timing. | `local-reference` |
-| [hyperframes-registry](skills/video-library-skills/references/skills/hyperframes-registry.md) | Animation | Find and use editable titles, transitions, charts and other components. | `source-reviewed` |
-| [motion-graphics](skills/video-library-skills/references/skills/motion-graphics.md) | Animation | Create animated titles, logo reveals, charts and other short pieces. | `local-reference` |
-| [remotion-best-practices](skills/video-library-skills/references/skills/remotion-best-practices.md) | Animation | Guide code-based video composition, animation, audio and rendering. | `source-reviewed` |
-| [manim](skills/video-library-skills/references/skills/manim.md) | Animation | Animate formulas, charts and scientific concepts. | `source-reviewed` |
-| [general-video](skills/video-library-skills/references/skills/general-video.md) | Editing | Create montages and custom compositions or edit existing video. | `local-reference` |
-| [embedded-captions](skills/video-library-skills/references/skills/embedded-captions.md) | Captions | Add plain or designed captions to a single-subject talking-head video. | `local-reference` |
-| [hyperframes-cli](skills/video-library-skills/references/skills/hyperframes-cli.md) | Quality and delivery | Scaffold, inspect, preview, review frames and render projects. | `source-reviewed` |
-| [ffmpeg-skill](skills/video-library-skills/references/skills/ffmpeg-skill.md) | Editing | Trim, concatenate, remove silence, reframe, process audio and inspect outputs. | `source-reviewed` |
-| [shotcut-mlt](skills/video-library-skills/references/skills/shotcut-mlt.md) | Editing | Edit timelines for continued manual work in Shotcut. | `source-reviewed` |
-| [video-editor](skills/video-library-skills/references/skills/video-editor.md) | Editing | Analyze speech and select clips for import into a professional editor. | `source-reviewed` |
-| [faceless-explainer](skills/video-library-skills/references/skills/faceless-explainer.md) | Complete workflow | Turn a topic or text into an explainer with designed visuals. | `local-reference` |
-| [product-launch-video](skills/video-library-skills/references/skills/product-launch-video.md) | Complete workflow | Introduce a website, application, company or product. | `local-reference` |
-| [talking-head-recut](skills/video-library-skills/references/skills/talking-head-recut.md) | Complete workflow | Add information cards, quotes and graphics synchronized with speech. | `local-reference` |
-| [music-to-video](skills/video-library-skills/references/skills/music-to-video.md) | Complete workflow | Build a clip around the beat and structure of a music track. | `local-reference` |
-| [pr-to-video](skills/video-library-skills/references/skills/pr-to-video.md) | Complete workflow | Turn the actual changes in a pull request into a visual explanation. | `local-reference` |
-| [remotion-to-hyperframes](skills/video-library-skills/references/skills/remotion-to-hyperframes.md) | Complete workflow | Migrate an existing project to HyperFrames on an explicit migration request. | `source-reviewed` |
-| [vox-explainer](skills/video-library-skills/references/skills/vox-explainer.md) | Specialized styles | Create a collage-style explainer from a topic or source. | `source-reviewed` |
-| [camera-3d-captions](skills/video-library-skills/references/skills/camera-3d-captions.md) | Specialized styles | Place caption groups at different depths around a speaker. | `source-reviewed` |
-| [p5-paint-animation](skills/video-library-skills/references/skills/p5-paint-animation.md) | Specialized styles | Turn text, images or short clips into drawing and writing motion. | `source-reviewed` |
-| [hyperframes](skills/video-library-skills/references/skills/hyperframes.md) | Workflow coordination | Identify the request and select a composition, editing or rendering route. | `source-reviewed` |
-| [hyperframes-core](skills/video-library-skills/references/skills/hyperframes-core.md) | Workflow coordination | Define composition structure, timing, layers and media playback. | `local-reference` |
-| [hyperframes-studio](skills/video-library-skills/references/skills/hyperframes-studio.md) | Workflow coordination | Interpret feedback and revise a project in Studio. | `local-reference` |
-| [slideshow](skills/video-library-skills/references/skills/slideshow.md) | Presentation | Create slides, progressive reveals and presenter notes. | `source-reviewed` |
-| [figma](skills/video-library-skills/references/skills/figma.md) | Image creation | Import design assets and specifications to reconstruct motion. | `source-reviewed` |
-| [speech-to-text](skills/video-library-skills/references/skills/speech-to-text.md) | Captions | Convert audio into timestamped text. | `source-reviewed` |
-| [transcribe](skills/video-library-skills/references/skills/transcribe.md) | Captions | Extract speech text with optional speaker diarization. | `source-reviewed` |
+| Skill and guide | Stage | Purpose | Usage cost | Source status |
+|---|---|---|---|---|
+| [persian-writing](skills/video-library-skills/references/skills/persian-writing.md) | Idea and script | Write and edit Persian narration and on-screen text. | Free | `source-reviewed` |
+| [hyperframes-creative](skills/video-library-skills/references/skills/hyperframes-creative.md) | Idea and script | Define narrative, pacing, visual style and composition. | Free | `local-reference` |
+| [reels-scripting](skills/video-library-skills/references/skills/reels-scripting.md) | Idea and script | Analyze a reference Reel and write a script in the user's voice. | Mixed | `local-reference` |
+| [video-skill](skills/video-library-skills/references/skills/video-skill.md) | Idea and script | Write narration, storyboards and educational design specifications. | Free | `source-reviewed` |
+| [storyboard-prompt-assistant](skills/video-library-skills/references/skills/storyboard-prompt-assistant.md) | Storyboard | Turn ideas and scripts into shots and generation prompts. | Free | `source-reviewed` |
+| [imagegen](skills/video-library-skills/references/skills/imagegen.md) | Image creation | Create images, backgrounds and transparent assets, or edit existing images. | Mixed | `source-reviewed` |
+| [character-sheet-skill](skills/video-library-skills/references/skills/character-sheet-skill.md) | Image creation | Build a consistent reference of a real person across views and poses. | Mixed | `local-reference` |
+| [character-design](skills/video-library-skills/references/skills/character-design.md) | Image creation | Design characters and manage identity references and outfit changes. | Paid | `source-reviewed` |
+| [cinematography](skills/video-library-skills/references/skills/cinematography.md) | Image creation | Specify framing, lighting, lenses, color and camera movement. | Paid | `source-reviewed` |
+| [media-use](skills/video-library-skills/references/skills/media-use.md) | Voice and narration | Acquire and manage images, voiceover, music, effects and other assets. | Mixed | `source-reviewed` |
+| [text-to-speech](skills/video-library-skills/references/skills/text-to-speech.md) | Voice and narration | Generate narration from text with voice and delivery choices. | Mixed | `source-reviewed` |
+| [speech](skills/video-library-skills/references/skills/speech.md) | Voice and narration | Generate single-file or batch narration using available preset voices. | Paid | `source-reviewed` |
+| [voice-isolator](skills/video-library-skills/references/skills/voice-isolator.md) | Voice and narration | Reduce background noise and isolate speech. | Mixed | `source-reviewed` |
+| [dubbing](skills/video-library-skills/references/skills/dubbing.md) | Voice and narration | Dub audio or video while preserving speaker characteristics. | Paid | `source-reviewed` |
+| [genmedia](skills/video-library-skills/references/skills/genmedia.md) | Video generation | Discover models, inspect inputs and pricing, submit jobs and retrieve results. | Paid | `source-reviewed` |
+| [storytelling](skills/video-library-skills/references/skills/storytelling.md) | Storyboard | Plan shot sequences and continuity of characters, setting and story. | Paid | `source-reviewed` |
+| [storyboard-to-short-film](skills/video-library-skills/references/skills/storyboard-to-short-film.md) | Video generation | Generate shots, review continuity and assemble picture and sound. | Paid | `source-reviewed` |
+| [heygen-avatar](skills/video-library-skills/references/skills/heygen-avatar.md) | Video generation | Create a reusable visual and voice identity for a virtual presenter. | Paid | `source-reviewed` |
+| [heygen-video](skills/video-library-skills/references/skills/heygen-video.md) | Video generation | Produce presenter-led tutorials, product introductions and other videos. | Paid | `source-reviewed` |
+| [music](skills/video-library-skills/references/skills/music.md) | Music and sound design | Generate instrumental or vocal music with a planned musical structure. | Mixed | `source-reviewed` |
+| [sound-effects](skills/video-library-skills/references/skills/sound-effects.md) | Music and sound design | Generate sound effects from text descriptions. | Mixed | `source-reviewed` |
+| [hyperframes-audio](skills/video-library-skills/references/skills/hyperframes-audio.md) | Music and sound design | Adjust gain, fades, ducking and layered audio. | Mixed | `local-reference` |
+| [hyperframes-animation](skills/video-library-skills/references/skills/hyperframes-animation.md) | Animation | Animate elements, entrances, exits and scene transitions. | Free | `local-reference` |
+| [hyperframes-keyframes](skills/video-library-skills/references/skills/hyperframes-keyframes.md) | Animation | Control zooms, camera moves, motion paths and precise timing. | Free | `local-reference` |
+| [hyperframes-registry](skills/video-library-skills/references/skills/hyperframes-registry.md) | Animation | Find and use editable titles, transitions, charts and other components. | Free | `source-reviewed` |
+| [motion-graphics](skills/video-library-skills/references/skills/motion-graphics.md) | Animation | Create animated titles, logo reveals, charts and other short pieces. | Free | `local-reference` |
+| [remotion-best-practices](skills/video-library-skills/references/skills/remotion-best-practices.md) | Animation | Guide code-based video composition, animation, audio and rendering. | Mixed | `source-reviewed` |
+| [manim](skills/video-library-skills/references/skills/manim.md) | Animation | Animate formulas, charts and scientific concepts. | Free | `source-reviewed` |
+| [general-video](skills/video-library-skills/references/skills/general-video.md) | Editing | Create montages and custom compositions or edit existing video. | Mixed | `local-reference` |
+| [embedded-captions](skills/video-library-skills/references/skills/embedded-captions.md) | Captions | Add plain or designed captions to a single-subject talking-head video. | Mixed | `local-reference` |
+| [hyperframes-cli](skills/video-library-skills/references/skills/hyperframes-cli.md) | Quality and delivery | Scaffold, inspect, preview, review frames and render projects. | Free | `source-reviewed` |
+| [ffmpeg-skill](skills/video-library-skills/references/skills/ffmpeg-skill.md) | Editing | Trim, concatenate, remove silence, reframe, process audio and inspect outputs. | Free | `source-reviewed` |
+| [shotcut-mlt](skills/video-library-skills/references/skills/shotcut-mlt.md) | Editing | Edit timelines for continued manual work in Shotcut. | Free | `source-reviewed` |
+| [video-editor](skills/video-library-skills/references/skills/video-editor.md) | Editing | Analyze speech and select clips for import into a professional editor. | Mixed | `source-reviewed` |
+| [faceless-explainer](skills/video-library-skills/references/skills/faceless-explainer.md) | Complete workflow | Turn a topic or text into an explainer with designed visuals. | Mixed | `local-reference` |
+| [product-launch-video](skills/video-library-skills/references/skills/product-launch-video.md) | Complete workflow | Introduce a website, application, company or product. | Mixed | `local-reference` |
+| [talking-head-recut](skills/video-library-skills/references/skills/talking-head-recut.md) | Complete workflow | Add information cards, quotes and graphics synchronized with speech. | Mixed | `local-reference` |
+| [music-to-video](skills/video-library-skills/references/skills/music-to-video.md) | Complete workflow | Build a clip around the beat and structure of a music track. | Mixed | `local-reference` |
+| [pr-to-video](skills/video-library-skills/references/skills/pr-to-video.md) | Complete workflow | Turn the actual changes in a pull request into a visual explanation. | Mixed | `local-reference` |
+| [remotion-to-hyperframes](skills/video-library-skills/references/skills/remotion-to-hyperframes.md) | Complete workflow | Migrate an existing project to HyperFrames on an explicit migration request. | Mixed | `source-reviewed` |
+| [vox-explainer](skills/video-library-skills/references/skills/vox-explainer.md) | Specialized styles | Create a collage-style explainer from a topic or source. | Mixed | `source-reviewed` |
+| [camera-3d-captions](skills/video-library-skills/references/skills/camera-3d-captions.md) | Specialized styles | Place caption groups at different depths around a speaker. | Mixed | `source-reviewed` |
+| [p5-paint-animation](skills/video-library-skills/references/skills/p5-paint-animation.md) | Specialized styles | Turn text, images or short clips into drawing and writing motion. | Free | `source-reviewed` |
+| [hyperframes](skills/video-library-skills/references/skills/hyperframes.md) | Workflow coordination | Identify the request and select a composition, editing or rendering route. | Free | `source-reviewed` |
+| [hyperframes-core](skills/video-library-skills/references/skills/hyperframes-core.md) | Workflow coordination | Define composition structure, timing, layers and media playback. | Free | `local-reference` |
+| [hyperframes-studio](skills/video-library-skills/references/skills/hyperframes-studio.md) | Workflow coordination | Interpret feedback and revise a project in Studio. | Mixed | `local-reference` |
+| [slideshow](skills/video-library-skills/references/skills/slideshow.md) | Presentation | Create slides, progressive reveals and presenter notes. | Free | `source-reviewed` |
+| [figma](skills/video-library-skills/references/skills/figma.md) | Image creation | Import design assets and specifications to reconstruct motion. | Mixed | `source-reviewed` |
+| [speech-to-text](skills/video-library-skills/references/skills/speech-to-text.md) | Captions | Convert audio into timestamped text. | Mixed | `source-reviewed` |
+| [transcribe](skills/video-library-skills/references/skills/transcribe.md) | Captions | Extract speech text with optional speaker diarization. | Paid | `source-reviewed` |
 
 <!-- catalog:end -->
 
