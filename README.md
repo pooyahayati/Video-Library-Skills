@@ -1,4 +1,4 @@
-# Video Library Skills
+# Video Tools & Skills Library
 
 An AI video skill library that selects and coordinates existing skills from script and storyboard through media generation, editing, captions and final delivery. It recommends the skills and prerequisites appropriate to the request, tracks exact versions, and reviews new submissions before adding them.
 

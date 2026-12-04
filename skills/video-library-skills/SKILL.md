@@ -7,7 +7,7 @@ metadata:
   version: 0.4.0
 ---
 
-# Video Library Skills
+# Video Tools & Skills Library
 
 Own selection, handoffs, prerequisites and version evidence. The chosen child owns its craft and engine contract. This library does not itself render video or grant provider access. Existing user instructions and authorization outrank child defaults; recommending a skill does not authorize installing an entire collection, uploading media or spending money.
 
