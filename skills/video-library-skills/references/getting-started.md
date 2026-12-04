@@ -1,6 +1,6 @@
 # Getting Started
 
-Video Library Skills chooses suitable skills for each stage and explains installation and version requirements. Specialist children perform the actual media work. The initial catalog contains 50 entries; inclusion does not establish installation or successful execution.
+Video Tools & Skills Library chooses suitable skills for each stage and explains installation and version requirements. Specialist children perform the actual media work. The initial catalog contains 50 entries; inclusion does not establish installation or successful execution.
 
 ## Install the mother skill
 

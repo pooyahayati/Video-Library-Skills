@@ -1,5 +1,5 @@
 interface:
-  display_name: "Video Library Skills"
+  display_name: "Video Tools & Skills Library"
   short_description: "Plan video needs, choose skills and diagnose blockers"
   default_prompt: "Use $video-library-skills to clarify my video goal, ask only necessary questions, propose a structure, compare relevant free and paid routes, check requirements and give a concise production route. Reuse my budget and engine choices."
 policy:
