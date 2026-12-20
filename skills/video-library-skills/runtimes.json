@@ -225,6 +225,87 @@
       ],
       "source": "https://nextjs.org/docs/app/getting-started/installation",
       "note_fa": "Only for a web application. Do not impose this stack on clip creation, media processing or library use."
+    },
+    "narration-review": {
+      "commands": [
+        "python"
+      ],
+      "required": [
+        "Python >=3.10 for this library integration"
+      ],
+      "optional": [
+        "ffprobe for non-PCM-WAV read measurement",
+        "A recorded or genuinely timed read for measured pacing"
+      ],
+      "source": "https://github.com/SterlingChin/video-production-skills",
+      "note_fa": "Text-only drafting needs no renderer or paid voice. Run helpers with Python UTF-8 mode on Windows; measured duration still requires a matching read.",
+      "minimum_versions": {
+        "python": "3.10"
+      }
+    },
+    "production-review": {
+      "commands": [
+        "python",
+        "ffprobe"
+      ],
+      "required": [
+        "Python >=3.10 for this library integration",
+        "FFprobe for media and package checks"
+      ],
+      "optional": [
+        "FFmpeg for transformations or ASR source extraction",
+        "A compatible local speech model or an existing transcript",
+        "Selected renderer and its exact dependencies only for animated work"
+      ],
+      "source": "https://github.com/SterlingChin/video-production-skills",
+      "note_fa": "The bundled direct ASR runner is parakeet-mlx for Apple Silicon, not a Windows/Persian default. Import compatible existing exports or choose a separately reviewed local transcription route. Helpers do not render or prove editorial quality.",
+      "minimum_versions": {
+        "python": "3.10"
+      }
+    },
+    "gemini-cli": {
+      "commands": [],
+      "required": [
+        "Pinned official gemini-api binary for the operating system",
+        "Internet and an authorized Gemini API project/account"
+      ],
+      "optional": [
+        "GEMINI_API_KEY or supported OS keychain authentication",
+        "Upload permission for selected files"
+      ],
+      "source": "https://github.com/google-gemini/gemini-api-cli",
+      "note_fa": "Distinct from the interactive Gemini coding CLI. Doctor does not probe this binary or authenticate the account: verify the installed version, help, credential source and model access manually. Prefer a reviewed release archive; do not blindly execute a remote installer."
+    },
+    "gemini-video": {
+      "commands": [
+        "python"
+      ],
+      "required": [
+        "Python >=3.10",
+        "An isolated exact google-genai version compatible with the reviewed minimum 2.30.1",
+        "Internet, GEMINI_API_KEY, paid model access and authorized media uploads"
+      ],
+      "optional": [
+        "FFmpeg/ffprobe for source inspection, preparation and audio stripping"
+      ],
+      "source": "https://github.com/google-gemini/gemini-skills",
+      "note_fa": "Doctor checks only the declared Python executable; it does not prove SDK, account, regional eligibility or video readiness. Inspect the current model contract and preserve SDK/model identifiers separately.",
+      "minimum_versions": {
+        "python": "3.10"
+      }
+    },
+    "firecrawl-search": {
+      "commands": [],
+      "required": [
+        "Compatible pinned Firecrawl CLI",
+        "Internet and the selected service access/quota"
+      ],
+      "optional": [
+        "FIRECRAWL_API_KEY through supported secret configuration",
+        "Provider-specific access for Alexandria tools"
+      ],
+      "source": "https://github.com/firecrawl/skills",
+      "note_fa": "No provider command runs in doctor. Inspect CLI help, current credits and the selected contract manually. Optional search feedback is an additional outbound action; disable it unless already explicitly authorized."
     }
   },
   "content_language": "en"

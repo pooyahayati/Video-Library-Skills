@@ -1,10 +1,12 @@
-# Video Library Skills
+# Video Tools & Skills Library
 
 An AI video skill library that selects and coordinates existing skills from script and storyboard through media generation, editing, captions and final delivery. It recommends the skills and prerequisites appropriate to the request, tracks exact versions, and reviews new submissions before adding them.
 
-**Version:** 0.4.0 · **Skill ID:** `video-library-skills` · **License:** MIT
+**Version:** 0.5.0 · **Skill ID:** `video-library-skills` · **License:** MIT
 
-The library includes **50 child-skill guides**, **13 suggested workflows** and **15 conditional runtime profiles**. Each guide covers users and AI agents: purpose, inputs, outputs, requirements, example prompts, workflow, handoffs, quality checks, troubleshooting and source evidence. The child skills themselves are installed separately when needed.
+The library includes **55 child-skill guides**, **17 suggested workflows** and **20 conditional runtime profiles**. Each guide covers users and AI agents: purpose, inputs, outputs, requirements, example prompts, workflow, handoffs, quality checks, troubleshooting and source evidence. The child skills themselves are installed separately when needed.
+
+The [November 27 submission review](skills/video-library-skills/references/reviews/2026-11-27-submissions.md) covers all 14 submitted identities: five admitted skills and nine existing entries, with findings, costs, free choices and source-version decisions. The additions are source-reviewed, not runtime-tested.
 
 ## Usage costs and free choices
 
@@ -12,7 +14,7 @@ The skill table labels each route **Free**, **Paid** or **Mixed**. Free means no
 
 Every Paid or Mixed entry links to at least one documented free alternative in its guide. Before paid work, the agent compares the relevant paid and free routes, explains setup/quality differences, and reuses the user's existing budget choice. It does not silently switch engines or reduce the requested capability. See [Cost policy and sources](skills/video-library-skills/references/costs.md).
 
-The following **12 free routes** use existing child skills or real upstream runtime repositories. They are distinct from the 50 child skills; runtime repositories are not presented as installable agent skills. Their guides include inputs, setup/version checks, workflow, acceptance and limitations. These added integrations are source-reviewed, not runtime-tested.
+The following **13 free routes** use existing child skills, real upstream runtimes or a documented public-source research recipe. They are distinct from the 55 child skills; runtime repositories and composed recipes are not presented as installable agent skills. Their guides include inputs, setup/version checks, workflow, acceptance and limitations. These added integrations are source-reviewed, not runtime-tested.
 
 <!-- free-routes:start -->
 
@@ -30,6 +32,7 @@ The following **12 free routes** use existing child skills or real upstream runt
 | [Local transcription, translation and new narration](skills/video-library-skills/references/alternatives/local-dubbing.md) | Combine local transcription, reviewed translation, recorded/Piper narration and local editing to make a dubbed version. | More manual work; does not promise cloned voices, automatic lip synchronization or identical speaker identity. |
 | [FFmpeg and Shotcut local editing](skills/video-library-skills/references/alternatives/local-editing.md) | Trim, combine, encode, mix and add ordinary captions locally, with an editable Shotcut timeline when needed. | Ordinary captions and editing do not reproduce every depth-aware/VFX caption treatment or proprietary-editor interchange format. |
 | [HyperFrames local motion and supplied assets](skills/video-library-skills/references/alternatives/local-motion.md) | Render HTML motion, presentations and explainers locally using supplied assets or separately selected free media routes. | Local rendering has no per-render fee; optional hosted media/cloud compute are separate. This does not silently migrate an existing Remotion project or replace private Figma access. |
+| [Public browser and supplied-source research](skills/video-library-skills/references/alternatives/public-source-research.md) | Research video claims and references with public browser search, primary pages and supplied documents without a paid search API. | Manual research does not reproduce structured provider datasets, bulk scraping or automatic multimodal file analysis. |
 
 <!-- free-routes:end -->
 
@@ -118,7 +121,7 @@ verified without a real test.
 
 ## Child skills
 
-All 50 starting entries are listed below. Click a name for its complete guide. `source-reviewed` means the exact upstream entrypoint was inspected. `local-reference` means a local copy was observed but its current public source path remains unresolved. Neither status proves successful media generation.
+All 55 entries are listed below. Click a name for its complete guide. `source-reviewed` means the exact upstream entrypoint was inspected. `local-reference` means a local copy was observed but its current public source path remains unresolved. Neither status proves successful media generation.
 
 <!-- catalog:start -->
 
@@ -174,8 +177,17 @@ All 50 starting entries are listed below. Click a name for its complete guide. `
 | [figma](skills/video-library-skills/references/skills/figma.md) | Image creation | Import design assets and specifications to reconstruct motion. | Mixed | `source-reviewed` |
 | [speech-to-text](skills/video-library-skills/references/skills/speech-to-text.md) | Captions | Convert audio into timestamped text. | Mixed | `source-reviewed` |
 | [transcribe](skills/video-library-skills/references/skills/transcribe.md) | Captions | Extract speech text with optional speaker diarization. | Paid | `source-reviewed` |
+| [video-scriptwriter](skills/video-library-skills/references/skills/video-scriptwriter.md) | Script and narration planning | Develop natural spoken narration through conversation, factual review and a scene handoff. | Free | `source-reviewed` |
+| [video-production](skills/video-library-skills/references/skills/video-production.md) | Editorial workflow and delivery | Coordinate recorded, animated or hybrid edits, compare versions in a portable review player, and verify requested delivery packages. | Mixed | `source-reviewed` |
+| [gemini-api-cli](skills/video-library-skills/references/skills/gemini-api-cli.md) | Research and project discovery | Analyze authorized project files and references through the official Gemini API shell client; use other media commands only when the brief needs them. | Mixed | `source-reviewed` |
+| [firecrawl-search](skills/video-library-skills/references/skills/firecrawl-search.md) | Research and project discovery | Find and inspect web evidence and reference URLs for video planning, with optional structured-source discovery. | Mixed | `source-reviewed` |
+| [gemini-omni-flash-api](skills/video-library-skills/references/skills/gemini-omni-flash-api.md) | Video generation and shot revision | Generate or revise short shots from text, reference images, first/last frames or supported source videos using Gemini Omni. | Paid | `source-reviewed` |
 
 <!-- catalog:end -->
+
+## Make or study a movie locally
+
+For a finished movie, start in [Video Directing 0.8.0](https://github.com/pooyahayati/Video-Directing-Skill/releases/tag/v0.8.0) or ask the library to check a project. The [local production guide](skills/video-library-skills/references/local-production.md) shows how to check a selected runtime, request only missing tools, inspect an authorized reference and finish a reviewed cut. The [tool comparison](skills/video-library-skills/references/movie-tools.md) separates renderers, motion guides and optional downloads. The helpers use native media tools. Third-party packages remain separate.
 
 ## Requirements and tools
 

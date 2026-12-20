@@ -54,7 +54,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_seed_valid_and_complete(self):
         lib.validate_catalog(self.catalog,SKILL,self.profiles)
-        self.assertEqual(len(self.catalog['entries']),50)
+        self.assertEqual(len(self.catalog['entries']),55)
         verified = [e for e in self.catalog['entries'] if e['runtime_verified']]
         self.assertEqual([e['id'] for e in verified], ['ffmpeg-skill'])
         self.assertEqual(verified[0]['runtime_evidence']['source_commit'], verified[0]['source']['commit'])
