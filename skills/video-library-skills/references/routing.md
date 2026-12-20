@@ -8,6 +8,10 @@ Apply the user's cost preference separately from network access. [Cost choices](
 
 | Result | Route | Material distinction |
 |---|---|---|
+| Evidence / input analysis | `research` | Optional Firecrawl or Gemini; public-source research avoids a paid API, and offline work uses supplied evidence only |
+| Spoken script and scene handoff | `spoken-script` | No renderer or paid voice required; measure a real matching read or report timing unmeasured |
+| Editorial comparison / applicable final package | `editorial-review` | Preserve the existing engine and brief; final-package schema is not appropriate for every output |
+| Gemini-generated shot or revision | `gemini-shots` | Paid operation; preflight inputs, fresh explicit filenames, and actual output checks |
 | Script / boards only | `preproduction` | Text planning; no renderer or provider account required |
 | Local trims, remux, transcode | `local-edit` | FFmpeg workflow; do not scaffold a web app |
 | Existing single-subject clip + captions | `captions` | Keep original timing; inspect transcription, fonts and optional matting |
@@ -25,6 +29,10 @@ Apply the user's cost preference separately from network access. [Cost choices](
 These sequences are candidates, not all mandatory installs. Example: an existing avatar removes `heygen-avatar`; a provided timestamped transcript removes cloud transcription; a current consolidated HyperFrames head may contain an equivalent workflow reference instead of an old standalone child. Discover that mapping from the selected head, not by mixing generations. If a required legacy child is unavailable, say so and route to a documented equivalent only when it preserves the outcome.
 
 Engine selection is contextual. HyperFrames is useful for HTML compositions, Remotion for React-based existing work, Manim for scientific scenes, FFmpeg for direct media transformations, Shotcut for manual continuation. Next.js is a web application framework and is not a default video engine. Cloud generation is separate from local assembly.
+
+## Local production and reference work
+
+For an actual master, local animation or an authorized clip study, start with [local production](local-production.md). Its route names belong to `scripts/local_video.py`, separate from catalog workflow IDs. Pick existing clips and direct editing where possible. For original motion choose the engine that can stage the actual event. Return observed frames, audio evidence and unresolved problems to the director. See [tool comparisons](movie-tools.md) before considering a new candidate.
 
 ## Stage contract
 

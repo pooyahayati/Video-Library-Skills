@@ -40,9 +40,12 @@ python scripts/library.py alternatives --skill text-to-speech --skill speech-to-
 
 `route` exposes `usage_cost`, a cost note and free-route IDs. Top-level `free_alternatives` includes the matching recipes, source pins and tradeoffs. `--budget free` keeps Paid/Mixed candidates visible but excluded; Mixed needs a verified free branch. `--offline` is an independent constraint. These results are advisory choices, not installed-capability certificates or automatic plan rewrites.
 
-The free routes run locally after setup. Downloads may need network access and account/terms acceptance. Check hardware, selected model hashes and real output before promising readiness; `doctor` cannot establish these from a version banner.
+The media alternatives run locally after setup; the public-source research recipe uses an existing browser and needs internet for new web evidence. No additional paid search API is required by that recipe. Downloads may need network access and account/terms acceptance. Check hardware, selected model hashes and real output before promising readiness; `doctor` cannot establish these from a version banner.
 
 ## Official cost evidence
+
+- [Google API pricing](https://aistudio.google.com/docs/pricing): the API CLI is Mixed because model/operation access differs; the reviewed Omni video route is Paid. New classifications checked on 2026-11-27.
+- [Firecrawl pricing](https://www.firecrawl.dev/pricing): limited free usage and paid plans coexist; provider contracts may add requirements. New classification checked on 2026-11-27. Public browser research is a separate free recipe, not unlimited free API access.
 
 - [fal pricing](https://fal.ai/pricing): metered generation; planning text is separate.
 - [HeyGen API pricing](https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained): paid API use is separate from website plans.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 - 2026-12-20
+
+- Add local production checks for editing, rendering and reference media. Reuse compatible tools and request only missing prerequisites.
+- Support timestamped sampling, cut candidates, reviewed direct cuts, audio selection and decoded delivery checks with Video Directing 0.8.0. Keep optional engines and downloads outside the skill.
+
+### November 27 submission review
+
+- Review 14 submitted skill identities and admit five new entries: video-scriptwriter, video-production, gemini-api-cli, firecrawl-search and gemini-omni-flash-api.
+- Add complete English integration guides, immutable source evidence and admission records, five conditional prerequisite profiles, four advisory workflows and a public-source research alternative.
+- Document concrete upstream helper risks and compatibility limits: Persian filename collisions, output overwrites, incomplete pre-upload checks, Windows encoding, local ASR platform constraints and optional outbound feedback.
+- Retain the nine existing identities without duplication. Preserve all prior source pins and runtime evidence; defer incompatible HyperFrames/Remotion package-family changes.
+- Expand the README to 55 child guides and 13 free alternatives; include a full dated review report. New source review does not claim media execution or provider access.
+
 ## 0.4.0 - 2026-11-14
 
 - Add Free, Paid and Mixed usage-cost labels to all 50 README/catalog rows and child guides, with dated official evidence and clear API/account/license boundaries.

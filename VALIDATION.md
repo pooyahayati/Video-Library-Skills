@@ -1,5 +1,22 @@
 # Validation Evidence and Limits
 
+## Version 0.5.0 — local production, 2026-12-20
+
+- All 49 tests passed locally with Python 3.12 and native FFmpeg on Windows. The media tests depend on FFmpeg and ffprobe. Hosts without these tools skip those cases.
+- An illustrated 12-second film and a new 8-second story were rendered with HyperFrames and a browser. The trials also covered a silent screen-recording edit, reference sampling and full decoding. Similar-looking cuts can be missed. Inspect both sides of each suspected cut.
+- These local checks do not certify hosted models, downloaded videos or audience response.
+
+## Version 0.5.0 — submission review, 2026-11-27
+
+- Reviewed 14 submitted identities: five new source-reviewed admissions and nine existing entries, without duplicates. See the [complete review](skills/video-library-skills/references/reviews/2026-11-27-submissions.md).
+- All 39 local unittest cases passed, including two new checks covering research cost/offline exclusions, local script-only selection and the Gemini generation free alternative. These are library tests, not candidate runtime tests.
+- Catalog validation passed for 55 entries; the official skill-creator structure validator passed. The catalog contains 17 Free, 11 Paid and 27 Mixed entries, 13 free recipes, 17 workflows and 20 prerequisite profiles.
+- All 50 pre-existing entries are unchanged as decoded JSON objects against the pre-intake catalog, including source pins, hashes and runtime evidence. Six submitted existing entrypoints match their prior content; the two HyperFrames entrypoints and differently packaged Remotion router are recorded as changed without upgrading them.
+- The five generated guides still match their admission-bound hashes after regeneration. README has 55 cost-labeled skill rows. Guide/table generation is deterministic; packaged Markdown links, the author footer and identical MIT licenses pass validation.
+- Eight candidate Python files passed static syntax parsing without import/execution. Source inspection found and documented concrete helper risks; this does not establish clean-machine installation, SDK security, provider access or media quality.
+- No candidate code, speech model, cloud generation, asset upload, account authentication, telemetry or social publishing was executed. New runtime verification flags remain false; the earlier narrow FFmpeg evidence is unchanged.
+- The November 27 pre-release ZIP contained 86 files; every extracted member matches the source after the packager's documented newline normalization. Native Trivy 0.76.2 secret scanning of that exact extracted artifact passed with no findings. This scan does not assess uninstalled upstream SDKs or models.
+
 ## Version 0.4.0
 
 On 2026-11-14, all 37 behavioral tests passed on Windows/Python 3.13. New checks cover free-budget exclusion of hosted and conditional-cost routes, independent offline constraints, scoped alternative lookup, legacy unreviewed costs, rejected missing/wrong-stage free coverage, and refusal of an uncovered paid candidate without catalog changes.

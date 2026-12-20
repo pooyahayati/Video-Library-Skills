@@ -14,7 +14,22 @@ Maintain a portable mother skill that selects existing video skills from brief t
 - Validate paths and source identities, bind admission to exact candidate/guide/source bytes, and preserve a backup before a catalog write. Use one catalog writer at a time.
 - Engine-native lockfiles remain responsible for engine dependencies. No blanket engine, Next.js or provider installation is implied.
 
-## Current change: 0.4.0
+## Current change: 0.5.0
+
+The [local production route](skills/video-library-skills/references/local-production.md) receives a reviewed cut from Video Directing 0.8.0. The library checks prerequisites and supports authorized media inspection, assembly and export checks through native tools. The agent reviews creative decisions and the actual film. Optional engines are installed independently.
+
+Review the two Sterling Chin skills and the user's twelve named video-workflow candidates. Admit only useful new identities, keep existing source pins unless a complete upgrade is reviewed, and deliver a per-skill English report with costs, free alternatives and concrete execution limits.
+
+Acceptance and execution plan:
+
+1. Inspect immutable entrypoints, companion code, licenses and current decision-critical provider documentation. Reconcile the nine existing identities instead of duplicating them.
+2. Stage five new packages outside the product. Admit useful entries through the existing source/guide-bound intake; retain static-review findings and leave runtime verification false.
+3. Add complete generated guides, conditional prerequisites, research/script/production/video routes, and meaningful no-fee research and media alternatives. Do not run candidate code, upload assets, purchase usage or replace installed child skills.
+4. Verify admission integrity, free/offline routing, original source-pin preservation, guide/table generation and the portable archive. Record exact checks and remaining limits in the review report and validation history.
+
+Impact: catalog data drives selection, generated guides and README tables; runtime profiles supply advisory prerequisites. No provider integration, command executor or credential handling is added. The initial router's production/control-plane signal came from the submitted skill name, not a live environment change; inspected facts are a local bounded feature with public data (Tier 1). The required cross-area plan uses direct catalog/generator/validator/test inspection. All affected catalog fields are read in full through JSON parsing; no conclusion relies on the router's truncated catalog scan. Existing pins and media evidence remain protected. Git and intake backups support rollback; operational evidence stays outside product source.
+
+## Previous change: 0.4.0
 
 Add an English usage-cost column to the child-skill table and provide meaningful free choices for paid stages. Keep the user in control of cost and capability tradeoffs while preserving the requested engine and deliverable.
 

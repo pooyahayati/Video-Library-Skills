@@ -56,3 +56,8 @@ Usage cost describes the selected route, not the cost of downloading a guide. Se
 | `figma` | Image creation | Mixed | Source entrypoint reviewed at an exact revision | [Guide](skills/figma.md) |
 | `speech-to-text` | Captions | Mixed | Source entrypoint reviewed at an exact revision | [Guide](skills/speech-to-text.md) |
 | `transcribe` | Captions | Paid | Source entrypoint reviewed at an exact revision | [Guide](skills/transcribe.md) |
+| `video-scriptwriter` | Script and narration planning | Free | Source entrypoint reviewed at an exact revision | [Guide](skills/video-scriptwriter.md) |
+| `video-production` | Editorial workflow and delivery | Mixed | Source entrypoint reviewed at an exact revision | [Guide](skills/video-production.md) |
+| `gemini-api-cli` | Research and project discovery | Mixed | Source entrypoint reviewed at an exact revision | [Guide](skills/gemini-api-cli.md) |
+| `firecrawl-search` | Research and project discovery | Mixed | Source entrypoint reviewed at an exact revision | [Guide](skills/firecrawl-search.md) |
+| `gemini-omni-flash-api` | Video generation and shot revision | Paid | Source entrypoint reviewed at an exact revision | [Guide](skills/gemini-omni-flash-api.md) |

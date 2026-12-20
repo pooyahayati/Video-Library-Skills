@@ -4,14 +4,18 @@ description: Clarify a user's video goal and requirements, propose a practical v
 license: MIT
 metadata:
   author: Pooya Hayati
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # Video Tools & Skills Library
 
-Own selection, handoffs, prerequisites and version evidence. The chosen child owns its craft and engine contract. This library does not itself render video or grant provider access. Existing user instructions and authorization outrank child defaults; recommending a skill does not authorize installing an entire collection, uploading media or spending money.
+Own selection, handoffs, prerequisites and version evidence. The chosen child owns its craft and engine contract. The chosen engine renders the film. The library provides local inspection and direct assembly helpers. It grants no provider access. Existing user instructions and authorization outrank child defaults; recommending a skill does not authorize installing an entire collection, uploading media or spending money.
 
 The CLI requires Python 3.10+ standard library. Remote revision checks need public GitHub access. Child skills have separate conditional requirements.
+
+## Local delivery and reference requests
+
+When `video-directing` or the user requests an actual file, use [local production](references/local-production.md) to check only the selected engine, resolve missing tools through an authorized install or a focused request, and verify a moving proof. Return the result and continue the existing project. Keep the approved story, shot IDs, format, language, budget, exclusions and permissions. Do not start a second conversation or repeat settled questions. For a reference URL or local clip use the same guide to obtain permitted material and sample it. Return timing and access limits to the director for interpretation. An inaccessible link is never a completed analysis. Keep this workflow self-contained for language handling.
 
 ## Understand the need before choosing tools
 
@@ -29,7 +33,7 @@ Before substantial execution, give 4-6 short bullets in the user's language: **G
 
 1. Choose the smallest useful route in [routing](references/routing.md). Use `catalog.json` or `python scripts/library.py route "<request>"` for candidates; the CLI is a substring search aid, **not a semantic decision engine**. Resolve negation, named engines, lack of input, optional steps and offline constraints yourself. Use `--workflow` when intent is known. Do not send an offline request to a paid cloud engine.
    For a free-only budget use `--budget free`; Paid/Mixed candidates stay excluded until an appropriate free branch is selected and checked. Inspect returned `free_alternatives` or `alternatives --skill <id>`. Some are runtime recipes, not agent skills; read their guides and do not pass runtime repositories to a skill installer.
-2. Read only each selected [entry guide](references/catalog.md), then the actual installed child's `SKILL.md` and required references. The catalog is not a substitute for the current child instructions. For a HyperFrames project load its selected `hyperframes` entrypoint first; for Remotion or another explicit engine honor that choice.
+2. Read only each selected [entry guide](references/catalog.md), then the actual installed child's `SKILL.md` and required references. The catalog is not a substitute for the current child instructions. For a HyperFrames child load its selected `hyperframes` entrypoint first. For an existing standalone CLI with no installed child, follow the verified version-specific runtime contract. For Remotion or another explicit engine honor that choice.
 3. Check installed presence and conflicts with `python scripts/library.py audit --skill <id>` (repeat `--skill` as needed). Inspect `inventory_issues`; an incomplete scan cannot establish absence or resolve duplicates. Multiple copies require an explicit root selection, based on project evidence or user preference. The same name can be different products (especially `figma`) or different generations. A matching name is not identity proof.
 4. Select only applicable profiles in [dependencies](references/dependencies.md). Use `doctor` to detect missing/unusable executables and declared minimum-version failures, then check actual engine requirements and relevant package locks. `checks-passed` is not readiness to render. Python is sufficient for the library. FFmpeg is a media tool; Next.js is conditional on building a web application.
 5. Update the short route with observed blockers, installation needs, cost implications and acceptance. Reuse settled user choices and continue authorized work. Use [versioning](references/versioning.md) for installation/drift and [diagnostics](references/diagnostics.md) for failures or uncertain readiness.
@@ -68,6 +72,7 @@ For Persian output, lead prose with Persian, keep technical names/code in separa
 - [Dependencies](references/dependencies.md): conditional runtimes and installation checks.
 - [Versioning](references/versioning.md): identity, installation, updates, locks and rollback.
 - [Intake](references/intake.md): new sources and reviewed admission.
+- [Submitted skills review](references/reviews/2026-11-27-submissions.md): five admitted sources, nine existing identities, known helper defects and deferred family upgrades.
 - [Quality](references/quality.md): text, audio, captions, editable projects and final media.
 
 ## Author and license
