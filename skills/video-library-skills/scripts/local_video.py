@@ -10,7 +10,7 @@ import sys
 
 import library
 
-ROUTES = ("edit", "hyperframes", "remotion", "blender", "reference", "url", "youtube")
+ROUTES = ("edit", "hyperframes", "remotion", "blender", "preview", "reference", "url", "youtube")
 SOURCES = {
     "python": "https://www.python.org/downloads/",
     "node": "https://nodejs.org/",
@@ -102,11 +102,14 @@ def inspect(route, project, silent=False, offline=False, browser_path=None):
             if not all(versions.values()) or versions["remotion"] != versions["@remotion/cli"]:
                 need("remotion", "Use the project's package manager to restore matching Remotion and CLI versions plus compatible React peers.", "missing-or-mismatched")
             pending.append("Verify Remotion license eligibility and peer versions for this project.")
-    if route == "blender":
+    if route in ("blender", "preview"):
         evidence["blender"] = shutil.which("blender")
         if not evidence["blender"]:
             need("blender", "Locate Blender outside PATH first. If absent, request a supported build for this scene.", "unconfirmed")
-        pending.append("Test a representative frame, short animation, memory use, materials and temporal stability.")
+        if route == "preview":
+            pending.append("Use Workbench or a viewport playblast with simple proxies. Check blocking, contact, camera and timing. No hero sheets or final output.")
+        else:
+            pending.append("Test a representative frame, short animation, memory use, materials and temporal stability.")
     blocked = offline and route in ("url", "youtube")
     if blocked:
         pending.append("Offline. Ask for the authorized local file or excerpt and use reference.")
@@ -128,8 +131,9 @@ def inspect(route, project, silent=False, offline=False, browser_path=None):
                 need("youtube-js", "Check a supported JavaScript runtime and matching local yt-dlp-ejs distribution.")
             pending.append("Check bundled EJS. Select Node explicitly with --js-runtimes node when using it instead of the default Deno.")
         pending.append("Confirm download permission and site terms. Use a single public item without credentials or bypasses.")
-    pending.append("Review timestamps, decoded picture and sound." if reference else
-                   "Render and inspect a short proof, then check the actual master and its shot events.")
+    if route != "preview":
+        pending.append("Review timestamps, decoded picture and sound." if reference else
+                       "Render and inspect a short proof, then check the actual master and its shot events.")
     return {"route": route, "evidence": evidence, "pass": not (needs or blocked),
             "status": "blocked-offline" if blocked else ("resolve-prerequisites" if needs else "check-operation"),
             "ready_to_render": False, "requirements_to_resolve": needs,

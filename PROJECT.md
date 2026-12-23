@@ -14,7 +14,11 @@ Maintain a portable mother skill that selects existing video skills from brief t
 - Validate paths and source identities, bind admission to exact candidate/guide/source bytes, and preserve a backup before a catalog write. Use one catalog writer at a time.
 - Engine-native lockfiles remain responsible for engine dependencies. No blanket engine, Next.js or provider installation is implied.
 
-## Current change: 0.5.0
+## Current release 0.6.0
+
+The [shot planning guide](skills/video-library-skills/references/shot-planning.md) separates original recordings, motion rehearsals, appearance pilots and accepted takes. Use Video Directing 0.9.0 to issue a v2 cut alongside the approved production plan. The library checks the plan, selected takes, sound and file identity before assembly. Re-export legacy cuts after review. The planner makes no network calls or installations.
+
+## Previous release 0.5.0
 
 The [local production route](skills/video-library-skills/references/local-production.md) receives a reviewed cut from Video Directing 0.8.0. The library checks prerequisites and supports authorized media inspection, assembly and export checks through native tools. The agent reviews creative decisions and the actual film. Optional engines are installed independently.
 

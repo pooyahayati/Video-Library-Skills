@@ -14,6 +14,35 @@ Verify the release archive against its SHA-256 file. Extract the complete `video
 
 For upgrades, inspect existing local changes before replacement and preserve a full backup outside active discovery roots. Version 0.1.0 used the name `video-skill-library`; version 0.2.0 uses `video-library-skills`. After verifying the replacement, archive the older installation so that both entrypoints are not active accidentally. The child source revisions have not changed with this rename.
 
+## Recommended tools for local video
+
+Tell the agent what you want to make, where your project is and whether it must stay offline. For advice alone, you can copy this request.
+
+> Use $video-library-skills to check my setup for ____. Tell me what you found, why each missing tool matters, where to get it and how to verify it. Do not install anything yet.
+
+For scripts and prompts, you can start without these programs. For a local movie, start with the three media helpers below and add the tools that fit the shot. Use the linked official instructions for your operating system. Ask the agent to run the checks if you are unfamiliar with a terminal.
+
+| Tool | When and how to install it | Check and use it |
+| --- | --- | --- |
+| [Python](https://www.python.org/downloads/) | Choose Python 3.10+ for the library scripts. Try an existing launcher first. | Check `python --version`, `python3 --version` or `py -3 --version` on Windows. Use the working launcher for `scripts/local_video.py`. |
+| [FFmpeg](https://ffmpeg.org/download.html) | For local editing and delivery, choose a native build for your operating system with FFmpeg and FFprobe. | Run `ffmpeg -version`. Test a short export with H.264 and, when sound is needed, AAC. |
+| [FFprobe](https://ffmpeg.org/ffprobe.html) | Find `ffprobe` next to FFmpeg in the same distribution. If absent, get a [build with both tools](https://ffmpeg.org/download.html). | Run `ffprobe -version`, then `ffprobe -hide_banner "sample.mp4"` on your export. Check dimensions, duration and audio. |
+| [Node.js](https://nodejs.org/en/download) | Use the version required by the existing web project. For a new one, choose a compatible LTS release before setting up the animation engine. | Run `node --version` and check the project's package manager, such as `npm --version`. |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | For HTML animation, use the project's pinned CLI or compatible plugin. For a new film, follow the upstream quick start in a fresh project folder. | Check the installed CLI with `hyperframes --version` when on PATH. Render a short HTML scene using a compatible browser. |
+| [Remotion](https://www.remotion.dev/docs/) | For React video templates, restore the project's locked dependencies or follow the new project guide. Match the Remotion packages and check the [license](https://www.remotion.dev/license). | In that project, use the installed CLI's [versions command](https://www.remotion.dev/docs/cli/versions), then render a short composition. |
+| [Blender](https://www.blender.org/download/) | For 3D camera moves, materials, lighting and physics, choose the installer for your operating system. | Run `blender --version` or use the installed executable's full path. Try one frame and a short simulation before the full sequence. |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) | Use a verified build only if an authorized online reference must be downloaded. Skip this tool for a supplied file or directly viewable reference. | Run `yt-dlp --version`. Check [site-specific JavaScript requirements](https://github.com/yt-dlp/yt-dlp/wiki/EJS) before a permitted download. |
+
+**Choose by task.** Editing existing clips needs no animation engine. For web motion choose HyperFrames or Remotion with Node.js and the appropriate browser. Blender can handle a 3D production independently of both web engines. A reference downloader retrieves media. The director still needs to see and hear it.
+
+**Already installed?** If a command fails, give the agent the application's location or the project folder. A desktop app may be installed outside the terminal search path. A project may have its own tools. Reopen the terminal after changing its search path. The agent should verify the existing installation before proposing a new one.
+
+**After setup**, use the [project checks](local-production.md#choose-a-route). Ask the agent to test the hardest movement or edit and show the result. A reported version alone cannot establish that the project renders.
+
+## When you want a preview
+
+Send the approved framing and the action that worries you. For example, “Show the jump and landing with simple figures first. Keep my character images for the finished look.” Check timing and contact. If the movement works, authorize one trial in the intended style. Approve the remaining shots only when that test succeeds. An existing screen recording or product shot usually skips this rehearsal. The [shot guide](shot-planning.md) covers resource checks and handoff.
+
 ## Example requests
 
 ```text

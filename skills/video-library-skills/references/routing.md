@@ -1,5 +1,7 @@
 # Routing and handoffs
 
+For an individual shot, start with [shot planning](shot-planning.md). Keep the role of each input and the limits of the current operation when passing work between tools.
+
 Select by requested artifact and constraints before searching names. The CLI deliberately returns advisory substring matches, including excluded cloud candidates; do not interpret ranking as understanding a sentence. Explicit engine/editor and existing project contracts outrank generic recommendations.
 
 First complete the relevant [needs discovery](discovery.md), propose a structure grounded in available assets, and give the short route report. Raw-query matches can include negated engines, paid services and migration skills: resolve those semantically before selecting a workflow. `candidate` and `blocked` entries are excluded; an explicit offline flag also excludes mandatory cloud routes. Planning-only requests stop at the requested planning artifact and do not require the later render stack.

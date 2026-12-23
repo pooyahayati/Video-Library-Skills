@@ -102,10 +102,67 @@ def sample(path, out, start=0, end=None, count=10):
     return metadata
 
 
+def cut_digest(doc):
+    payload = {k: v for k, v in doc.items() if k != "cut_sha256"}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def verify_release(file, doc):
+    """Check handoff freshness before starting FFmpeg. Digests detect drift, not consent."""
+    if cut_digest(doc) != doc.get("cut_sha256"):
+        raise ValueError("Cut changed. Re-export from the reviewed plan")
+    root = file.resolve().parent
+    name = Path(doc["plan"])
+    path = (root / name).resolve()
+    if name.name != str(name) or path.parent != root or path.suffix.lower() != ".json":
+        raise ValueError("Keep the approved JSON plan beside the cut")
+    data = local(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() != doc.get("plan_sha256"):
+        raise ValueError("Plan changed. Recheck decisions, affected takes and joins before exporting")
+    plan = json.loads(data.decode("utf-8-sig"))
+    w = plan.get("workflow", {})
+    action = w.get("allow", {}).get("assemble", {})
+    if (plan.get("kind") != "shot_handoff" or w.get("scope") != "film" or
+            plan.get("timeline_scope", "full") != "full" or action.get("sound") != doc["sound"]
+            or action.get("state") not in {"approved", "delegated"} or not action.get("evidence")
+            or "shots" in action):
+        raise ValueError("Missing full assembly approval or wrong sound choice")
+    stages = ("concept", "brief", "script", "style", "cast", "environment", "board")
+    if w.get("path") == "existing-edit" and all(
+            shot.get("method") in {"footage", "edit", "capture"} for shot in plan["shots"]):
+        stages = ("edit",)
+    elif w.get("path", "film") != "film":
+        raise ValueError("Check the assembly path against the source shots")
+    for stage in stages:
+        item = w.get("decisions", {}).get(stage, {})
+        if not item.get("evidence") or "shots" in item or not (
+                item.get("state") in {"approved", "delegated"} or
+                stage in ("cast", "environment") and item.get("state") == "not-applicable"):
+            raise ValueError(f"{stage}: resolve the pending decision before assembly")
+    if len(plan["shots"]) != len(doc["shots"]) or plan["delivery"]["fps"] != doc["fps"]:
+        raise ValueError("Changed timeline")
+    for row, shot in zip(doc["shots"], plan["shots"]):
+        relative = Path(row["file"])
+        if relative.is_absolute() or relative.drive or ".." in relative.parts:
+            raise ValueError("Use media under the cut directory")
+        rev = shot.get("take_review", {})
+        asset = plan["assets"][shot["take"]]
+        if (row["shot_id"] != shot["shot_id"] or row["take"] != shot["take"] or
+                asset.get("asset_role") != "final_take" or asset.get("file") != row["file"] or
+                rev.get("verdict") != "accepted" or rev.get("sha256") != row["sha256"] or
+                rev.get("source_range_s") != row["source_range_s"] or
+                shot.get("source_range_s") != row["source_range_s"] or
+                not row.get("review_key") or row["review_key"] != rev.get("review_key") or
+                [round(t*doc["fps"]) for t in shot["edit_range_s"]] != row["frames"]):
+            raise ValueError(f"{row['shot_id']}: expected the approved final take and exact trim")
+    return action
+
+
 def read_cut(file):
     doc = json.loads(local(file).read_text(encoding="utf-8-sig"))
-    if doc.get("kind") != "directed_cut" or doc.get("version") != 1 or doc.get("sound") not in {"silent", "original", "mix"}:
-        raise ValueError("Expected a directed_cut v1 with an explicit sound decision")
+    if doc.get("kind") != "directed_cut" or doc.get("version") != 2 or doc.get("sound") not in {"silent", "original", "mix"}:
+        raise ValueError("Expected a directed_cut v2. Re-export legacy cuts after explicit review")
     if any(type(doc[k]) is not int or doc[k] <= 0 for k in ("width", "height", "frames")):
         raise ValueError("Positive dimensions and frame count required")
     fps = doc["fps"]
@@ -124,7 +181,8 @@ def read_cut(file):
         cursor = j
     if cursor != doc["frames"]:
         raise ValueError("Incomplete cut")
-    return doc
+    action = verify_release(file, doc)
+    return doc, action
 
 
 def inspect_master(path, width, height, fps, frames, sound, shots=None):
@@ -181,7 +239,7 @@ def run_audio(path, index):
 
 
 def assemble(cut, output, mix=None):
-    doc = read_cut(cut)
+    doc, action = read_cut(cut)
     root = cut.resolve().parent
     audio = doc["sound"]
     if (mix is not None) != (audio == "mix"):
@@ -222,6 +280,8 @@ def assemble(cut, output, mix=None):
     original = audio == "original"
     filters.append("".join(streams) + f"concat=n={n}:v=1:a={int(original)}[v]" + ("[a]" if original else ""))
     if mix is not None:
+        if digest(local(mix)) != action.get("mix_sha256"):
+            raise ValueError("Check the approved mix file before assembly")
         _, a, seconds = probe(mix, audio_only=True)
         if abs(seconds - doc["frames"] / fps) > 0.04:
             raise ValueError("Match the mix length to the picture first")

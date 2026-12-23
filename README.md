@@ -2,11 +2,17 @@
 
 An AI video skill library that selects and coordinates existing skills from script and storyboard through media generation, editing, captions and final delivery. It recommends the skills and prerequisites appropriate to the request, tracks exact versions, and reviews new submissions before adding them.
 
-**Version:** 0.5.0 · **Skill ID:** `video-library-skills` · **License:** MIT
+**Version:** 0.6.0 · **Skill ID:** `video-library-skills` · **License:** MIT
 
 The library includes **55 child-skill guides**, **17 suggested workflows** and **20 conditional runtime profiles**. Each guide covers users and AI agents: purpose, inputs, outputs, requirements, example prompts, workflow, handoffs, quality checks, troubleshooting and source evidence. The child skills themselves are installed separately when needed.
 
 The [November 27 submission review](skills/video-library-skills/references/reviews/2026-11-27-submissions.md) covers all 14 submitted identities: five admitted skills and nine existing entries, with findings, costs, free choices and source-version decisions. The additions are source-reviewed, not runtime-tested.
+
+## Recommended tools for local video
+
+[Choose, install and check the eight tools](skills/video-library-skills/references/getting-started.md#recommended-tools-for-local-video) for your project. Python runs the local helpers. FFmpeg and FFprobe handle editing and inspection. Add Node.js with HyperFrames or Remotion for web animation, Blender for 3D and physics, or yt-dlp for a permitted download when needed. A writing or prompt request can start immediately.
+
+> Use $video-library-skills. I want to make ____. Check my project first. Which tools can I reuse, which should I install and what will each do? Ask before downloading anything.
 
 ## Usage costs and free choices
 
@@ -187,7 +193,9 @@ All 55 entries are listed below. Click a name for its complete guide. `source-re
 
 ## Make or study a movie locally
 
-For a finished movie, start in [Video Directing 0.8.0](https://github.com/pooyahayati/Video-Directing-Skill/releases/tag/v0.8.0) or ask the library to check a project. The [local production guide](skills/video-library-skills/references/local-production.md) shows how to check a selected runtime, request only missing tools, inspect an authorized reference and finish a reviewed cut. The [tool comparison](skills/video-library-skills/references/movie-tools.md) separates renderers, motion guides and optional downloads. The helpers use native media tools. Third-party packages remain separate.
+First [plan each shot and its resources](skills/video-library-skills/references/shot-planning.md) before choosing a renderer. A simple preview, a style trial and an approved take have different uses. For direct assembly, use the v2 cut exported by Video Directing 0.9.0 beside the approved plan. Review the selected takes and re-export older cut lists.
+
+For a finished movie, start in [Video Directing 0.9.0](https://github.com/pooyahayati/Video-Directing-Skill/releases/tag/v0.9.0) or ask the library to check a project. The [local production guide](skills/video-library-skills/references/local-production.md) shows how to check a selected runtime, request only missing tools, inspect an authorized reference and finish a reviewed cut. The [tool comparison](skills/video-library-skills/references/movie-tools.md) separates renderers, motion guides and optional downloads. The helpers use native media tools. Third-party packages remain separate.
 
 ## Requirements and tools
 

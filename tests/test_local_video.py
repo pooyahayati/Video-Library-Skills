@@ -78,8 +78,42 @@ class MediaTests(unittest.TestCase):
                         for i, span in enumerate([[.5, 1], [0, .5]])]}
 
     def save(self):
+        self.doc["version"] = 2
+        ok = {"state": "approved", "evidence": "Fixture approval for this local edit"}
+        plan = {"kind": "shot_handoff", "delivery": {"fps": 24}, "assets": {}, "shots": [],
+                "workflow": {"scope": "film", "decisions": dict.fromkeys(
+                    ("concept", "brief", "script", "style", "cast", "environment", "board"), ok),
+                    "allow": {"assemble": dict(ok, sound=self.doc["sound"], mix_sha256=media.digest(self.file))}}}
+        for row in self.doc["shots"]:
+            row.update(take="clip", review_key="fixture-review")
+            plan["assets"]["clip"] = {"asset_role": "final_take", "file": row["file"]}
+            plan["shots"].append({"shot_id": row["shot_id"], "take": "clip",
+                                  "source_range_s": row["source_range_s"],
+                                  "edit_range_s": [f / 24 for f in row["frames"]],
+                                  "take_review": {"verdict": "accepted", "review_key": row["review_key"],
+                                                  "source_range_s": row["source_range_s"], "sha256": row["sha256"]}})
+        self.plan = self.root / "production.json"
+        self.plan.write_text(json.dumps(plan))
+        self.doc.update(plan=self.plan.name, plan_sha256=media.digest(self.plan))
+        self.doc["cut_sha256"] = media.cut_digest(self.doc)
         self.cut.write_text(json.dumps(self.doc))
         return self.cut
+
+    def test_revoked_plan_or_changed_cut_cannot_start_ffmpeg(self):
+        self.save()
+        self.plan.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Plan changed"):
+            media.assemble(self.cut, self.out)
+        self.save()
+        self.doc["sound"] = "silent"
+        self.cut.write_text(json.dumps(self.doc))
+        with self.assertRaisesRegex(ValueError, "Cut changed"):
+            media.assemble(self.cut, self.out)
+        self.doc["version"] = 1
+        self.cut.write_text(json.dumps(self.doc))
+        with self.assertRaisesRegex(ValueError, "Re-export"):
+            media.assemble(self.cut, self.out)
+        self.assertFalse(self.out.exists())
 
     def test_original_and_silent_cuts(self):
         report = media.assemble(self.save(), self.out)
