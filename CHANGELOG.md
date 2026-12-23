@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - 2026-12-23
+
+- Choose a route per shot, estimate disk and rendering needs from a measured sample, and distinguish unknown cost or device data from permission to execute.
+- Support lightweight Blender rehearsals. Preserve original product marks, respect offline or free-only constraints and hold batches after failed identity trials.
+- Require a reviewed directed_cut v2 and its unchanged plan from Video Directing 0.9.0 for direct assembly. Re-export v1 cuts after reviewing decisions and selected takes.
+
 ## 0.5.0 - 2026-12-20
 
 - Add local production checks for editing, rendering and reference media. Reuse compatible tools and request only missing prerequisites.

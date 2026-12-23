@@ -4,7 +4,7 @@ description: Clarify a user's video goal and requirements, propose a practical v
 license: MIT
 metadata:
   author: Pooya Hayati
-  version: 0.5.0
+  version: 0.6.0
 ---
 
 # Video Tools & Skills Library
@@ -14,6 +14,10 @@ Own selection, handoffs, prerequisites and version evidence. The chosen child ow
 The CLI requires Python 3.10+ standard library. Remote revision checks need public GitHub access. Child skills have separate conditional requirements.
 
 ## Local delivery and reference requests
+
+For a shot, a motion preview or a final transfer use [shot routing, resources and permissions](references/shot-planning.md) before invoking an engine. Keep a scoped preview separate from a pilot and a finished take. Use simple Blender proxies without identity sheets for blocking. Reserve main character references for the intended appearance. Carry the director's current action, approved inputs, timing, cost and next stop through every handoff. Do not run external tools on the authority of a plan file alone.
+
+For setup advice, recommend the [eight local tools](references/getting-started.md#recommended-tools-for-local-video) in the user's language. Cover Python, FFmpeg, FFprobe, Node.js, HyperFrames, Remotion, Blender and yt-dlp with a purpose and a first check for each. For a specific production, proactively recommend just the relevant tools. Identify existing installations, missing requirements and unverified items separately. Explain the next action and ask only for unresolved permissions. Preserve a working toolchain and skip installation advice for writing-only requests.
 
 When `video-directing` or the user requests an actual file, use [local production](references/local-production.md) to check only the selected engine, resolve missing tools through an authorized install or a focused request, and verify a moving proof. Return the result and continue the existing project. Keep the approved story, shot IDs, format, language, budget, exclusions and permissions. Do not start a second conversation or repeat settled questions. For a reference URL or local clip use the same guide to obtain permitted material and sample it. Return timing and access limits to the director for interpretation. An inaccessible link is never a completed analysis. Keep this workflow self-contained for language handling.
 
@@ -58,7 +62,7 @@ Identify whether a check covers source identity, tool availability, a specific e
 
 The initial catalog records dated observations, not live installation state or a perpetual latest-version promise. In particular, older split HyperFrames skills and the current consolidated upstream have different structure. Use one compatible family; read the selected current head's own routing. Missing legacy paths must not become guessed install commands.
 
-For Persian output, lead prose with Persian, keep technical names/code in separate readable LTR spans, preserve RTL shaping and fonts, and listen to actual Persian speech. Load an available Persian-writing skill for substantial Persian text.
+For Persian output, lead prose with Persian, keep technical names/code in separate readable LTR spans, preserve RTL shaping and fonts, and listen to actual Persian speech.
 
 ## Read only when needed
 

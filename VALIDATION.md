@@ -1,5 +1,9 @@
 # Validation Evidence and Limits
 
+## Version 0.6.0 — scoped assembly, 2026-12-23
+
+Local checks cover the budget and hardware planner, appropriate preview and transfer routes, changed plans and cuts, review decisions and selected media. A cross-repository trial with Video Directing 0.9.0 assembled a silent eight-second screen recording at 24 fps and verified all 192 frames. The rehearsal check covered 72 frames of simple geometry. Neither test establishes a hosted model's ability to preserve identity, billing, or audience preference.
+
 ## Version 0.5.0 — local production, 2026-12-20
 
 - All 49 tests passed locally with Python 3.12 and native FFmpeg on Windows. The media tests depend on FFmpeg and ffprobe. Hosts without these tools skip those cases.
