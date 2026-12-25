@@ -2,6 +2,8 @@
 
 Use this route for an actual video file, a moving proof or a specific media inspection. Use the existing planning routes for a script, a reference discussion or prompts alone. The agent needs a host with process execution, a writable project and access to the selected media. Use the user's editor or engine when specified. Ask whether they want a local movie or a handoff only if that distinction is unresolved.
 
+For direct cuts and rehearsal handoffs follow the [shot-specific sound and movement checks](shot-planning.md#silence-and-movement-in-the-exported-cut).
+
 ## What to do when a film is requested
 
 1. Receive the stage from `video-directing` or the filmmaker. Reuse subject, approved action, actual inputs, destination, canvas, duration, fps, sound, desired realism, permissions, budget, offline constraints and success cue. Explain in one sentence what will move and how it will be produced. Keep uncertain facts visible.
@@ -72,3 +74,5 @@ python scripts/local_media.py check film/movie.mp4 --width 1920 --height 1080 --
 ```
 
 Substitute actual approved values. Check sound with `absent` for a silent master. The direct cut helper checks input fingerprints, refuses a conflicting output and decodes the rendered result. The H.264 preset checks frame count, dimensions, average rate, duration, pixel format and expected audio. Uniform sampled picture hashes flag holds. Motion noise or a pan can pass these mechanical tests. Always inspect the promised action, moving joins, wording, color, first and last frame, and listen for sync, clipping and intelligibility under [media acceptance](quality.md). Deliver the movie and requested editable files. Call an unreviewed output a render awaiting review.
+
+For new v2 cuts keep the linked files recorded in `review_files` under the project root through assembly. If a board panel, trial or input changes after handoff, reopen the affected shot with the director and re-export the reviewed cut. An older cut without this list cannot detect those external substitutions. A hold reported by `inspect_holds` is a playback cue. With `no_slideshow`, compare the action at entry, contact and exit before treating a pass as motion. A planned reading pause is valid if the preceding action and final meaning are clear.

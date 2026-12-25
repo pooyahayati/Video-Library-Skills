@@ -293,6 +293,32 @@ def normalize(text):
     return text.lower().replace("ي", "ی").replace("ك", "ک").replace("\u200c", " ")
 
 
+def local_routes(query, offline, budget, excluded_engines=None):
+    """Native tools have no child skill ID. Preserve an explicit engine before matching tags."""
+    choices = []
+    hints = [
+        ("blender", r"blender|بلندر", "preview" if re.search(r"preview|rehears|تمرین|پیش نمایش|بلاک", query) else "blender"),
+        ("remotion", r"remotion|ریموشن|ری موشن", "remotion"),
+        ("hyperframes", r"hyperframes|هایپرفریمز|هایپر فریمز|هایپرفریم|هایپر فریم", "hyperframes"),
+        ("ffmpeg", r"ffmpeg|ffprobe|تدوین آفلاین|برش محلی|local edit", "edit"),
+        ("yt-dlp", r"yt-dlp|ریتم ویدیو|reference video", "reference" if offline else "url"),
+    ]
+    for engine, aliases, action in hints:
+        match = re.search(r"(?<!\w)(?:" + aliases + r")(?!\w)", query)
+        if not match:
+            continue
+        if re.search(r"(?:without|no|بدون)\s+$", query[:match.start()]) or re.match(
+                r"\s+(?:رو |را )?(?:نمی خوام|استفاده نکن|نباشه)", query[match.end():]):
+            if excluded_engines is not None:
+                excluded_engines.add(engine)
+            continue
+        choices.append({"engine": engine, "route": action,
+                        "check": f"python scripts/local_video.py {action} --project PATH" + (" --offline" if offline else ""),
+                        "budget": budget, "guide": "references/local-production.md",
+                        "permission_to_execute": False, "verify_cost": True})
+    return choices
+
+
 def route(catalog, query, workflow=None, stage=None, offline=False, roots=None, budget="any"):
     if budget not in ("any", "free"):
         raise ValueError("Unknown budget preference")
@@ -302,6 +328,14 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None, 
         raise ValueError("Unknown workflow")
     if stage and stage not in {e["stage"] for e in catalog["entries"]}:
         raise ValueError("Unknown stage")
+    if re.search(r"\b(?:فقط آفلاین|آفلاین باشه|بدون اینترنت|بدون آپلود|offline only|no uploads?|without internet)\b", q):
+        offline = True
+    if re.search(r"\b(?:فقط رایگان|بدون هزینه|هیچ پولی نمی خوام بدم|بدون پرداخت|free only|no paid tools)\b", q):
+        budget = "free"
+    blocked_engines = set()
+    tools = local_routes(q, offline, budget, blocked_engines)
+    if flow or stage:
+        tools = []
     scored = []
     issues = []
     local = inventory(roots, issues) if roots is not None else {}
@@ -309,9 +343,16 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None, 
     for entry in catalog["entries"]:
         if stage and entry["stage"] != stage:
             continue
-        tags = [t for t in entry["tags"] if normalize(t) in q]
+        if any(entry["id"] == e or entry["id"].startswith(e + "-") for e in blocked_engines):
+            continue
+        tags = [t for t in entry["tags"] if normalize(t) not in {"با", "به", "و", "از", "در", "for", "the"}
+                and re.search(r"(?<!\w)" + re.escape(normalize(t)) + r"(?!\w)", q)]
         score = sum(max(1, len(t.split())) for t in tags)
-        if normalize(entry["name"]) in q:
+        if q.strip() in {normalize(entry["name"]), entry["id"]} or (
+                tools and entry["id"] in {"remotion-best-practices", "hyperframes"} and
+                any(t["engine"] in entry["id"] for t in tools)):
+            score += 100
+        if re.search(r"(?<!\w)" + re.escape(normalize(entry["name"])) + r"(?!\w)", q):
             score += 20
         if flow:
             if entry["id"] not in flow["skills"]:
@@ -334,7 +375,7 @@ def route(catalog, query, workflow=None, stage=None, offline=False, roots=None, 
                        "installation_checked": checked,
                        "runtime_verified": entry["runtime_verified"]})
     scored.sort(key=lambda x: (-x["score"], x["id"]))
-    return {"advisory_only": True, "semantic_selection_required": True, "workflow": workflow, "budget": budget,
+    return {"advisory_only": True, "offline": offline, "local_routes": tools, "semantic_selection_required": True, "workflow": workflow, "budget": budget,
             "inventory_issues": issues,
             "free_alternatives": free_options(catalog, {x["id"] for x in scored}),
             "matches": scored, "note": "Read selected guide and actual installed SKILL.md. Keyword matching does not understand negation or intent. No match means clarify; do not choose a default engine."}

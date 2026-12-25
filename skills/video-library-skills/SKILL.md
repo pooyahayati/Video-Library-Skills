@@ -4,7 +4,7 @@ description: Clarify a user's video goal and requirements, propose a practical v
 license: MIT
 metadata:
   author: Pooya Hayati
-  version: 0.6.0
+  version: 0.7.0
 ---
 
 # Video Tools & Skills Library
@@ -15,7 +15,7 @@ The CLI requires Python 3.10+ standard library. Remote revision checks need publ
 
 ## Local delivery and reference requests
 
-For a shot, a motion preview or a final transfer use [shot routing, resources and permissions](references/shot-planning.md) before invoking an engine. Keep a scoped preview separate from a pilot and a finished take. Use simple Blender proxies without identity sheets for blocking. Reserve main character references for the intended appearance. Carry the director's current action, approved inputs, timing, cost and next stop through every handoff. Do not run external tools on the authority of a plan file alone.
+For a named local engine inspect `local_routes` first. Confirm the selected engine before using a generic catalog match. Keep the requested preview engine distinct from the model that will change the appearance. For a shot, a motion preview or a final transfer use [shot routing, resources and permissions](references/shot-planning.md) before invoking an engine. Keep a scoped preview separate from a pilot and a finished take. Use simple Blender proxies without identity sheets for blocking. Reserve main character references for the intended appearance. Carry the director's current action, approved inputs, timing, cost and next stop through every handoff. Do not run external tools on the authority of a plan file alone.
 
 For setup advice, recommend the [eight local tools](references/getting-started.md#recommended-tools-for-local-video) in the user's language. Cover Python, FFmpeg, FFprobe, Node.js, HyperFrames, Remotion, Blender and yt-dlp with a purpose and a first check for each. For a specific production, proactively recommend just the relevant tools. Identify existing installations, missing requirements and unverified items separately. Explain the next action and ask only for unresolved permissions. Preserve a working toolchain and skip installation advice for writing-only requests.
 

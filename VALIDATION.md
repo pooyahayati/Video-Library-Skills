@@ -1,5 +1,9 @@
 # Validation Evidence and Limits
 
+## Version 0.7.0 — paired shot review, 2026-12-25
+
+The local library suite passed 58 tests. The 38 paired checks with Video Directing 0.10.0 passed on unpacked test packages. The exercise used local recordings, test noise, temporary clips and simulated decisions. It covered a changed board after handoff, an invalid silent interval, the corrected mix, a frozen edit and route selection. Long holds require playback review. The tests do not establish audience response or a provider's motion fidelity.
+
 ## Version 0.6.0 — scoped assembly, 2026-12-23
 
 Local checks cover the budget and hardware planner, appropriate preview and transfer routes, changed plans and cuts, review decisions and selected media. A cross-repository trial with Video Directing 0.9.0 assembled a silent eight-second screen recording at 24 fps and verified all 192 frames. The rehearsal check covered 72 frames of simple geometry. Neither test establishes a hosted model's ability to preserve identity, billing, or audience preference.
@@ -71,3 +75,7 @@ The initial release also received independent behavioral review of local routing
 This work does not test media generation through every child skill, paid services, Persian voice-model quality or installation of every video engine. Only `ffmpeg-skill` has revision-bound runtime evidence for the operations documented above; the other 49 entries retain `runtime_verified: false`. The FFmpeg check does not verify Persian subtitles, audio quality or the child's other operations.
 
 The starting catalog contains 34 public entrypoints pinned to exact sources and 16 observed local references with unresolved public paths. Source license signals, installation completeness, engine-generation compatibility and actual media execution each require their own evidence. The English translation preserves the original source-review dates and does not claim a new upstream review.
+
+## Companion release check
+
+For releases paired with Video Directing, validate this repository and its archive first. Then run the [paired workflow](https://github.com/pooyahayati/Video-Directing-Skill/blob/main/docs/PROJECT.md#verify-a-paired-release-candidate) from the matching directing source using both unpacked skill directories. Keep the two archive hashes and the check report. Include a quiet opening with a later audible mix, a rejected transfer, a changed board panel and an invalid source take. Check that the exact engine selected survives both the catalog route and the shot plan. A working local tool is separate from permission to render.

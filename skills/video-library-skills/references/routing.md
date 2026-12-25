@@ -32,6 +32,8 @@ These sequences are candidates, not all mandatory installs. Example: an existing
 
 Engine selection is contextual. HyperFrames is useful for HTML compositions, Remotion for React-based existing work, Manim for scientific scenes, FFmpeg for direct media transformations, Shotcut for manual continuation. Next.js is a web application framework and is not a default video engine. Cloud generation is separate from local assembly.
 
+For named local tools consult `local_routes` before keyword matches. Verify the [shot route and the handoff](shot-planning.md) before proposing a different engine.
+
 ## Local production and reference work
 
 For an actual master, local animation or an authorized clip study, start with [local production](local-production.md). Its route names belong to `scripts/local_video.py`, separate from catalog workflow IDs. Pick existing clips and direct editing where possible. For original motion choose the engine that can stage the actual event. Return observed frames, audio evidence and unresolved problems to the director. See [tool comparisons](movie-tools.md) before considering a new candidate.
