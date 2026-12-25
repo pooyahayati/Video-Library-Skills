@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 - 2026-12-25
+
+- Route named tools in English or Persian and preserve offline and free-only constraints. Separate the chosen graphics engine from the tool used for a rehearsal, an appearance trial or an edit.
+- Give pending and rejected pilot decisions priority over older approval flags.
+- Check files referenced by new v2 handoffs from Video Directing 0.10.0. Verify per-shot silence in the mix and decoded movie. Surface long holds for human review.
+
 ## 0.6.0 - 2026-12-23
 
 - Choose a route per shot, estimate disk and rendering needs from a measured sample, and distinguish unknown cost or device data from permission to execute.

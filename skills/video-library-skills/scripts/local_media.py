@@ -121,6 +121,13 @@ def verify_release(file, doc):
     if hashlib.sha256(data).hexdigest() != doc.get("plan_sha256"):
         raise ValueError("Plan changed. Recheck decisions, affected takes and joins before exporting")
     plan = json.loads(data.decode("utf-8-sig"))
+    for filename, expected in doc.get("review_files", {}).items():
+        relative = Path(filename)
+        if relative.is_absolute() or relative.drive or ".." in relative.parts:
+            raise ValueError("Keep the reviewed files in the project")
+        linked = (root / relative).resolve()
+        if not linked.is_relative_to(root) or not linked.is_file() or digest(local(linked)) != expected:
+            raise ValueError(f"{filename}: reviewed evidence changed. Recheck the board and inputs before assembly")
     w = plan.get("workflow", {})
     action = w.get("allow", {}).get("assemble", {})
     if (plan.get("kind") != "shot_handoff" or w.get("scope") != "film" or
@@ -146,6 +153,11 @@ def verify_release(file, doc):
         relative = Path(row["file"])
         if relative.is_absolute() or relative.drive or ".." in relative.parts:
             raise ValueError("Use media under the cut directory")
+        quiet = shot.get("audio_mode") == "silent" or "audio" in shot.get("locks", [])
+        if row.get("silence", quiet) is not quiet:
+            raise ValueError(f"{row['shot_id']}: silence changed. Export the cut again")
+        if doc["sound"] == "original" and (quiet or shot.get("audio_mode") == "post"):
+            raise ValueError(f"{row['shot_id']}: original audio conflicts with the approved edit")
         rev = shot.get("take_review", {})
         asset = plan["assets"][shot["take"]]
         if (row["shot_id"] != shot["shot_id"] or row["take"] != shot["take"] or
@@ -156,6 +168,12 @@ def verify_release(file, doc):
                 not row.get("review_key") or row["review_key"] != rev.get("review_key") or
                 [round(t*doc["fps"]) for t in shot["edit_range_s"]] != row["frames"]):
             raise ValueError(f"{row['shot_id']}: expected the approved final take and exact trim")
+    # Normalise old v2 cuts only after verifying their original digest.
+    for row, shot in zip(doc["shots"], plan["shots"]):
+        row["silence"] = shot.get("audio_mode") == "silent" or "audio" in shot.get("locks", [])
+        row["locks"] = shot.get("locks", [])
+    if doc["sound"] != "silent" and all(row["silence"] for row in doc["shots"]):
+        raise ValueError("The plan requires a silent master")
     return action
 
 
@@ -183,6 +201,45 @@ def read_cut(file):
         raise ValueError("Incomplete cut")
     action = verify_release(file, doc)
     return doc, action
+
+
+def verify_silence(path, shots, fps, *, encoded=False):
+    """Measure approved silent edit intervals, excluding at most 20 ms of AAC edge ringing."""
+    if not any(row.get("silence") for row in shots):
+        return
+    _, audio, _ = probe(path, audio_only=True)
+    for row in shots:
+        if not row.get("silence"):
+            continue
+        start, stop = (n / fps for n in row["frames"])
+        pad = min(.020, (stop - start) / 4) if encoded else 0
+        # Select before mixing channels so opposite-phase stereo cannot cancel.
+        args = ["ffmpeg", "-nostdin", "-v", "info", "-xerror", *SAFE, "-i", str(local(path)),
+                "-map", f"0:{audio['index']}", "-af",
+                f"asetpts=PTS-STARTPTS,atrim=start={start+pad}:end={stop-pad},volumedetect",
+                "-f", "null", "-"]
+        result = subprocess.run(args, capture_output=True, timeout=600)
+        level = re.search(rb"max_volume:\s+(-?\d+(?:\.\d+)?) dB", result.stderr)
+        if result.returncode or not level or float(level[1]) > -80:
+            raise ValueError(f"{row['shot_id']}: check silence {start:g}–{stop:g}s in "
+                             + ("decoded master" if encoded else "mix"))
+
+
+def motion_holds(hashes, windows, fps):
+    """Look for long exact holds and isolated cuts. These are review cues only."""
+    holds = []
+    for shot in windows:
+        a, b = shot["frames"]
+        sample = hashes[a:b]
+        if len(sample) < max(3, round(fps / 2)):
+            continue
+        changes = [i for i in range(1, len(sample)) if sample[i-1] != sample[i]]
+        edges = [0, *changes, len(sample)]
+        length, start = max((j-i, i) for i, j in zip(edges, edges[1:]))
+        if length >= fps or (length >= len(sample) * .5 and len(changes) <= 2):
+            holds.append({"shot_id": shot["shot_id"], "range_s": [(a+start)/fps, (a+start+length)/fps],
+                          "changes": len(changes), "no_slideshow": "no_slideshow" in shot.get("locks", [])})
+    return holds
 
 
 def inspect_master(path, width, height, fps, frames, sound, shots=None):
@@ -218,12 +275,16 @@ def inspect_master(path, width, height, fps, frames, sound, shots=None):
     else:
         info = None
     windows = shots or [{"shot_id": "whole", "frames": [0, frames]}]
+    holds = motion_holds(hashes, windows, fps)
+    if a:
+        verify_silence(path, windows, fps, encoded=True)
     locked = [s["shot_id"] for s in windows if s["frames"][1] - s["frames"][0] > 1
               and len(set(hashes[s["frames"][0]:s["frames"][1]])) == 1]
     if frames > 1 and len(set(hashes)) == 1:
         raise ValueError("No picture change detected across the entire movie")
     return {"file": str(path), "sha256": digest(path), "frames": frames, "fps": fps, "size": [width, height],
             "duration_s": duration, "audio_peak_dbfs": info, "inspect_static_shots": locked,
+            "inspect_holds": holds,
             "technical_check": "decoded", "creative_review": "required",
             "next": "Watch every promised action and cut. Check the mix, titles and final frame. Frame differences alone do not prove action."}
 
@@ -285,6 +346,7 @@ def assemble(cut, output, mix=None):
         _, a, seconds = probe(mix, audio_only=True)
         if abs(seconds - doc["frames"] / fps) > 0.04:
             raise ValueError("Match the mix length to the picture first")
+        verify_silence(mix, doc["shots"], fps)
         inputs.extend([*SAFE, "-i", str(local(mix))])
         filters.append(f"[{n}:{a['index']}]asetpts=PTS-STARTPTS[a]")
     mapping = ["-map", "[v]"] + (["-an"] if audio == "silent" else ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"])

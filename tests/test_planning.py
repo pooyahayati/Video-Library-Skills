@@ -18,7 +18,7 @@ class Planning(unittest.TestCase):
         self.assertEqual(planning.choose({"need": "graphics", "engine": "hyperframes"})["engine"], "hyperframes")
 
     def test_evidence_for_controls_and_spend(self):
-        request = dict(need="staging", preview_approved=True, controls=["depth", "pose", "mask"],
+        request = dict(need="staging", preview_approved=True, transfer_engine="test-adapter", controls=["depth", "pose", "mask"],
                        verified_slots=["depth", "pose"], quadruped=True, execution="hosted", offline=True,
                        model_mode_verified=True, cost="paid", target=True)
         result = planning.choose(request)
